@@ -1,0 +1,27 @@
+﻿@using ClinicManagement.Utility.Helpers
+@using ClinicManagement.Utility.StaticData
+
+@{
+    ViewData["Title"] = "خطأ";
+    Layout = "_Layout";
+    string role = RoleHelpers.GetCurrentUserRole(User);
+    string area = RoleHelpers.GetAreaByRole(role);
+}
+
+<div class="container text-center py-5">
+    <i class="fa-solid fa-circle-exclamation fa-5x text-danger mb-4"></i>
+    <h1 class="display-4 fw-bold mb-3">حدث خطأ</h1>
+    <p class="lead mb-4">عذراً، حدث خطأ غير متوقع. يرجى المحاولة لاحقاً.</p>
+
+    <div class="d-flex justify-content-center gap-3">
+        @if(role == SD.Role_Admin || role == SD.Role_Doctor)
+        {
+            <a class="btn btn-primary btn-lg rounded-pill" asp-area="@area" asp-controller="Dashboard" asp-action="Index">العودة إلى الصفحة الرئيسية</a>
+        }
+        else if(role == SD.Role_Patient)
+        {
+            <a class="btn btn-primary btn-lg rounded-pill" asp-area="@area" asp-controller="Home" asp-action="Index">العودة إلى الصفحة الرئيسية</a>
+        }
+        
+    </div>
+</div>

@@ -1,0 +1,114 @@
+﻿@model VitalSignDto
+@{
+    ViewData["Title"] = "تفاصيل القياس الحيوي";
+    string area = ViewContext.RouteData.Values["area"]?.ToString() ?? string.Empty;
+    var editAction = User.IsInRole(SD.Role_Doctor) ? "Edit" : User.IsInRole(SD.Role_Nurse) ? "AddEdit" : "Edit";
+    var backController = User.IsInRole(SD.Role_Nurse) ? "VitalSign" : "MedicalRecord";
+    var routeValues = new Dictionary<string, string>();
+    if (Model != null)
+    {
+        routeValues.Add("medicalRecordId", Model.MedicalRecordId.ToString());
+        if (User.IsInRole(SD.Role_Nurse))
+        {
+            routeValues.Add("appointmentId", Model.AppointmentId.ToString());
+        }
+    }
+
+    
+}
+
+@if (Model == null)
+{
+    <div class="alert alert-warning">لا توجد بيانات لعرضها.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row g-2 align-items-center mb-3">
+                <div class="col-auto">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:72px;height:72px;font-size:28px;"><i class="fa-solid fa-heart-pulse"></i></div>
+                </div>
+                <div class="col">
+                    <h4 class="mb-1">القياسات الحيوية</h4>
+                    <div class="text-muted small">سجل طبي: <strong>@Model.MedicalRecordId</strong> — موعد: <strong>@Model.AppointmentId</strong></div>
+                </div>
+                <div class="col-12 col-md-auto text-md-end">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        @if (User.IsInRole(SD.Role_Doctor) || User.IsInRole(SD.Role_Nurse))
+                        {
+                            <a asp-area="@area" asp-controller="VitalSign" asp-action="@editAction" asp-all-route-data="@routeValues" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit me-1"></i> تعديل</a>
+                        }
+                        <a asp-area="@area" asp-controller="@backController" asp-action="Index" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i> رجوع</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border bg-white h-100">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <div class="small text-muted">ضغط الدم</div>
+                                <div class="h5 mb-0">@(!string.IsNullOrWhiteSpace(Model.BloodPressure) ? Model.BloodPressure : "-")</div>
+                            </div>
+                            <div class="ms-3 text-primary"><i class="fas fa-tachometer-alt fa-2x"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border bg-white h-100">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <div class="small text-muted">درجة الحرارة (°م)</div>
+                                <div class="h5 mb-0">@(Model.Temperature.HasValue? Model.Temperature.Value.ToString("F1") : "-")</div>
+                            </div>
+                            <div class="ms-3 text-danger"><i class="fas fa-thermometer-half fa-2x"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border bg-white h-100">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <div class="small text-muted">معدل ضربات القلب (نبضة/دقيقة)</div>
+                                <div class="h5 mb-0">@(Model.HeartRate.HasValue? Model.HeartRate.Value.ToString() : "-")</div>
+                            </div>
+                            <div class="ms-3 text-warning"><i class="fas fa-heart fa-2x"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border bg-white h-100">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1">
+                                <div class="small text-muted">الوزن (كغ)</div>
+                                <div class="h5 mb-0">@(Model.Weight.HasValue? Model.Weight.Value.ToString("F1") : "-")</div>
+                            </div>
+                            <div class="ms-3 text-secondary"><i class="fas fa-weight-scale fa-2x"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="p-3 rounded-3 border bg-white">
+                        <h6 class="mb-2">ملاحظات الممرضة</h6>
+                        <p class="mb-0 text-muted">@(!string.IsNullOrWhiteSpace(Model.NurseNotes) ? Model.NurseNotes : "-")</p>
+                    </div>
+                </div>
+            </div>
+
+            @if (User.IsInRole(SD.Role_Doctor) || User.IsInRole(SD.Role_Nurse))
+            {
+                <div class="mt-3 d-flex justify-content-end gap-2">
+
+                    <a asp-area="@area" asp-controller="VitalSign" asp-action="@editAction" asp-all-route-data="@routeValues" class="btn btn-primary"><i class="fas fa-edit me-2"></i> تعديل القياس</a>
+                </div>
+            }
+        </div>
+    </div>
+}
+

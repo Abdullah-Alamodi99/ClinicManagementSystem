@@ -1,0 +1,137 @@
+@model DoctorDetailsDto
+@{
+    ViewData["Title"] = " ›«’Ì· «·ÿ»Ì»";
+}
+@if (Model == null)
+{
+    <div class="alert alert-warning">·«  ÊÃœ »Ì«‰«  ·⁄—÷Â«.</div>
+}
+else
+{
+    <div class="p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h2 class="mb-0">@(Model?.Name ?? "-")</h2>
+                <div class="text-muted">@(!string.IsNullOrWhiteSpace(Model?.Specialization) ? Model.Specialization : "-")</div>
+            </div>
+            <div class="text-end">
+                <a asp-area="NurseArea" asp-controller="Doctor" asp-action="Index" class="btn btn-outline-secondary"><i class="fas fa-user-doctor"></i> ﬁ«∆„… «·œﬂ« —…</a>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <div class="card shadow-sm h-100 border-0">
+                    <div class="card-body text-center">
+                        <div class="border rounded-circle p-2 circle-img-container-80 bg-white shadow-sm">
+                            <img src="@(
+                                 Model.ImageUrl
+                                 ??
+                                 (Model?.Gender == 'm'
+                                     ? "/images/person-placeholder/Male.webp"
+                                     : "/images/person-placeholder/FeMale.webp"))"
+                             alt="avatar"
+                             class="circle-img" />
+                    </div>
+                    <h5 class="mb-1">@(Model?.Name ?? "-")</h5>
+                    <div class="text-muted mb-3">@(Model?.DepartmentName ?? "-")</div>
+
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                        @if (!string.IsNullOrWhiteSpace(Model?.PhoneNumber))
+                            {
+                                <a class="btn btn-outline-primary btn-sm" href="tel:@Model.PhoneNumber"><i class="fas fa-phone me-2"></i>« ’«·</a>
+                            }
+                            <a class="btn btn-outline-info btn-sm" href="@(Url.Action("DoctorAppointments", "Appointment", new { area = "NurseArea", doctorId = Model.Id }))"><i class="fas fa-calendar-alt me-2"></i>„Ê«⁄Ìœ «·ÿ»Ì»</a>
+                        </div>
+
+                        <hr />
+
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="h5 mb-0">@Model.AppointmentsCount</div>
+                                <small class="text-muted">≈Ã„«·Ì</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="h5 mb-0">@Model.UpcomingAppointmentsCount</div>
+                                <small class="text-muted">ﬁ«œ„</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="h5 mb-0">@Model.CompletedAppointmentsCount</div>
+                                <small class="text-muted">„ﬂ „·</small>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-start">
+                            <h6 class="mb-2">„⁄·Ê„«  ⁄«„…</h6>
+                            <dl class="row mb-0 small text-muted">
+                                <dt class="col-5">«· Œ’’</dt>
+                                <dd class="col-7">@(!string.IsNullOrWhiteSpace(Model.Specialization) ? Model.Specialization : "-")</dd>
+
+                                <dt class="col-5">«·Œ»—…</dt>
+                                <dd class="col-7">@Model.Experience ”‰…</dd>
+
+                                <dt class="col-5">«·ﬁ”„</dt>
+                                <dd class="col-7">@(!string.IsNullOrWhiteSpace(Model.DepartmentName) ? Model.DepartmentName : "-")</dd>
+
+                                @if (!string.IsNullOrWhiteSpace(Model.PhoneNumber))
+                                {
+                                    <dt class="col-5">«·Â« ›</dt>
+                                    <dd class="col-7">@Model.PhoneNumber</dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="mb-3">‰»–… ⁄‰ «·ÿ»Ì»</h5>
+                        <p class="text-muted">@(!string.IsNullOrWhiteSpace(Model.About) ? Model.About : "·«  ÊÃœ ‰»–… ⁄‰ «·ÿ»Ì».")</p>
+
+                        <hr />
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light h-100">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-grow-1">
+                                            <div class="small text-muted">≈Ã„«·Ì «·„Ê«⁄Ìœ</div>
+                                            <div class="h4 mb-0">@Model.AppointmentsCount</div>
+                                        </div>
+                                        <div class="ms-3 text-primary"><i class="fas fa-notes-medical fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 rounded-3 bg-light h-100">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-grow-1">
+                                            <div class="small text-muted">«·„Ê«⁄Ìœ «·ﬁ«œ„…</div>
+                                            <div class="h4 mb-0">@Model.UpcomingAppointmentsCount</div>
+                                        </div>
+                                        <div class="ms-3 text-success"><i class="fas fa-calendar-check fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="p-3 rounded-3 bg-light">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="small text-muted">„·«ÕŸ«  ”—Ì⁄…</div>
+                                    </div>
+                                    <div class="small text-muted">Ì„ﬂ‰ﬂ «·«ÿ·«⁄ ⁄·Ï „Ê«⁄Ìœ «·ÿ»Ì» Ê«·«ÿ·«⁄ ⁄·Ï «·”Ã·«  «·„— »ÿ… Œ·«· œÊ—Ì… ⁄„·ﬂ.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <a asp-area="NurseArea" asp-controller="Appointment" asp-action="DoctorAppointments" asp-route-doctorId="@Model.Id" class="btn btn-primary">⁄—÷ «·„Ê«⁄Ìœ</a>
+                            <a asp-area="NurseArea" asp-controller="Doctor" asp-action="Index" class="btn btn-outline-secondary">—ÃÊ⁄</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

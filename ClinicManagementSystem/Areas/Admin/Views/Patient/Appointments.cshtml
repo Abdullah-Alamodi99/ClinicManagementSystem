@@ -1,0 +1,25 @@
+﻿
+@{
+    var patientId = ViewBag.PatientId;
+}
+
+<div id="patientAppointments" class="table-responsive bg-white rounded p-3 shadow" data-patient-id="@patientId">
+    <h3 class="h5 text-center mb-4 text-gray-700">قائمة المواعيد</h3>
+
+    <table id="tblData" class="table table-striped table-borderless pt-1">
+        <thead class="table-primary">
+            <tr>
+                <th>رقم الموعد</th>
+                <th>أسم الدكتور</th>
+                <th>تاريخ الموعد</th>
+                <th>حالة الموعد</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/patient-appointments.js"></script>
+}

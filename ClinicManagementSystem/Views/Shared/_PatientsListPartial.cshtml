@@ -1,0 +1,57 @@
+﻿
+@model DataTableVM
+
+@{
+    // Role configuration dictionary
+    var roleConfigs = new Dictionary<string, object>
+    {
+        {SD.Role_Admin, new{showNationalNo = true, actions = new[]{"view", "edit","toggleActive","view appointments","view medical records", "view prescriptions","book appointment" } } },
+        {SD.Role_Doctor, new{showNationalNo = false, actions = new[]{"view","view appointments","view medical records", "view prescriptions" } } },
+        {SD.Role_Nurse, new{showNationalNo = false, actions = new[]{"view","view appointments", "add/edit vital sign", "check-in", "view vitalsign"} } },
+    };
+
+    if (User.IsInRole(SD.Role_Admin))
+    {
+        ViewData["ActivePage"] = AdminNavPages.Patients;
+    }
+    else if (User.IsInRole(SD.Role_Doctor))
+    {
+        ViewData["ActivePage"] = DoctorNavPages.Patients;
+    }
+    else if (User.IsInRole(SD.Role_Nurse))
+    {
+        ViewData["ActivePage"] = NurseNavPages.Patients;
+    }
+}
+
+<div id="user-info"
+     data-role="@Model.Role"
+     data-area="@Model.Area"
+     data-url="@Model.ApiUrl"
+     data-role-config='@Html.Raw(JsonSerializer.Serialize(roleConfigs))'
+     data-autoload="@Model.AutoLoad.ToString().ToLower()"
+     hidden>
+</div>
+
+<div class="bg-white rounded p-3 shadow">
+    
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <h5 class="h3 mb-0 text-gray-700">قائمة المرضى</h5>
+        @if (User.IsInRole(SD.Role_Admin))
+        {
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary">
+                <i class="fa-solid fa-user-doctor me-1"></i> أضافة مريض
+            </a>
+        }
+    </div>
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1 w-100">
+        <thead class="table-primary">
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/shared/date-utils.js"></script>
+    <script src="/js/patient.js"></script>
+}

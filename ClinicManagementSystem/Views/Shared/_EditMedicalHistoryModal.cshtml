@@ -1,0 +1,59 @@
+﻿@model PatientDetailsDto
+
+<div class="modal fade" id="editMedicalHistoryModal" tabindex="-1" aria-labelledby="editMedicalHistoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content overflow-hidden">
+            <form id="editMedicalHistoryForm">
+                @Html.AntiForgeryToken()
+                <div class="modal-header p-3 d-flex justify-content-between align-items-center" style="background: linear-gradient(90deg,#0d6efd,#6f42c1); color:#fff;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="flex-shrink-0" style="width:56px; height:56px;">
+                            <div class="rounded-circle bg-white d-flex align-items-center justify-content-center" style="width:56px; height:56px; overflow:hidden;">
+                                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                {
+                                    <img src="/images/patients/@Model.ImageUrl" alt="patient" style="width:56px; height:56px; object-fit:cover;" />
+                                }
+                                else
+                                {
+                                    <img src="/images/person-placeholder/@(Model.Gender == 'm' ? "Male.webp" : "FeMale.webp")" alt="patient" style="width:56px; height:56px; object-fit:cover;" />
+                                }
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="modal-title mb-0" id="editMedicalHistoryModalLabel">تعديل التاريخ الطبي</h5>
+                            <div class="small opacity-75">@Model.Name &middot; رقم المريض: @Model.Id</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white ms-3" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+
+                <div class="modal-body bg-light p-4">
+                    <input type="hidden" name="patientId" value="@Model.Id" />
+
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="MedicalHistory" class="form-label fw-semibold">التاريخ الطبي</label>
+                                <textarea class="form-control form-control-lg" id="MedicalHistory" name="medicalHistory" rows="6" placeholder="اكتب التاريخ الطبي هنا...">@Model.MedicalHistory</textarea>
+                                <div class="form-text mt-1">يمكنك إضافة ملاحظات طبية سريعة — يوصى بتدوين التغييرات المهمة والتواريخ.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0 p-3">
+                    <div class="w-100 d-flex justify-content-between align-items-center">
+                        <div></div>
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-save me-2"></i> حفظ التغييرات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

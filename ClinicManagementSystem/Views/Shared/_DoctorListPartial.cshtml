@@ -1,0 +1,65 @@
+﻿@model RescheduleAppointmentVM
+@if (!Model.Doctors.Any())
+{
+    <p class="text-danger my-2 text-center">لا يوجد دكاترة</p>
+}
+else
+{
+    <input id="doctorsTotalCount" data-doctors-count="@Model.DoctorsCount" hidden />
+    @foreach (var doctor in Model.Doctors)
+    {
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <div class="card doctor-card border-0 shadow rounded">
+                <div class="card-header py-3 px-4 bg-white p-0">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start mb-3">
+                            <div class="doctor-avatar d-flex justify-content-center align-items-center">
+                                @if(string.IsNullOrEmpty(doctor.ImageUrl))
+                                {
+                                    <img src="@(doctor.Gender == 'm'
+                                                                ? "/images/person-placeholder/Male.webp"
+                                                                : "/images/person-placeholder/FeMale.webp")"
+                                         class="doctor-img" alt="doctor-img" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <img src="/images/doctors/@doctor.ImageUrl" class="doctor-img" alt="doctor-img" loading="lazy" />
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-8 text-center text-md-start">
+                            <h5 class="doctor-name fw-semibold">@doctor.Name</h5>
+                            <span class="specialty my-3 text-primary fw-semibold"><i class="fas fa-stethoscope"></i> @doctor.Specialization</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="doctor-details">
+                        <div class="detail-item mb-2">
+                            <i class="fas fa-briefcase text-primary me-2"></i>
+                            <span class="experience">@(doctor.Experience == 0 ? "ليس لديه خبرة" : doctor.Experience + " سنوات خبرة")</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                            <span class="address">@(!string.IsNullOrEmpty(doctor.Address) ? doctor.Address : "العنوان غير محدد")</span>
+                        </div>
+                    </div>
+                    <div class="doctor-about py-2">@doctor.About</div>
+                </div>
+                <div class="doctor-footer bg-light py-3 px-4 text-center text-md-start">
+                    <a href="#" data-doctorid="@doctor.Id" data-doctorname="@doctor.Name"
+                       data-specialization="@doctor.Specialization" data-experience="@doctor.Experience"
+                       data-imageurl="@doctor.ImageUrl" data-gender="@doctor.Gender" data-about="@doctor.About"
+                       data-address="@doctor.Address"
+                       class="selectDoctorBtn btn btn-primary mt-2">
+                        <i class="fas fa-calendar-check"></i>
+                        أحجز موعد
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    }
+}
+

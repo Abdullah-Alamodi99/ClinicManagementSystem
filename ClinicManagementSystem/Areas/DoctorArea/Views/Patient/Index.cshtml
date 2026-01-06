@@ -1,0 +1,30 @@
+﻿@using ClinicManagement.Utility.StaticData
+@model DataTableVM
+<div class="table-responsive-sm table-responsive-xs bg-white rounded p-3 shadow">
+    <div id="user-info"
+         data-url="@Model.ApiUrl"
+         data-role="@Model.Role"
+         data-admin-role="@SD.Role_Admin"
+         data-doctor-role="@SD.Role_Doctor"
+         hidden>
+    </div>
+    <h3 class="h5 text-center mb-4 text-gray-700">قائمة المرضى</h3>
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1">
+        <thead class="table-primary">
+            <tr>
+                <th>أسم المريض</th>
+                <th>الرقم الوطني</th>
+                <th>تاريخ الميلاد</th>
+                <th>الجنس</th>
+                <th>التاريخ الطبي</th>
+                <th>رقم الموعد</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/doctor-patients.js"></script>
+}

@@ -1,0 +1,51 @@
+﻿@model MedicalRecord
+
+@{
+    string actionName = Model.Id == 0 ? "أضافة سجل طبي" : "تعديل السجل الطبي";
+}
+<div class="container-fluid">
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4 py-3">
+            <h5 class="mb-0 text-center fs-5"><i class="fas fa-file-medical me-2"></i>@actionName</h5>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <input asp-for="Id" hidden />
+                <input asp-for="AppointmentId" hidden />
+                <input asp-for="VisitDateTime" hidden />
+                <input asp-for="BloodPressure"hidden />
+                <input asp-for="Temperature" hidden />
+                <input asp-for="HeartRate" hidden />
+                <input asp-for="Weight" hidden />
+                <input asp-for="NurseNotes" hidden />
+                <input asp-for="NurseId" hidden />
+                <div class="row">
+                    <div class="mb-3 col-12">
+                        <label asp-for="Diagnosis" class="form-label fw-semibold">التشخيص</label>
+                        <input asp-for="Diagnosis" class="form-control" placeholder="يرجى إدخال التشخيص الطبي..." />
+                    </div>
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                    <div class="mb-3 col-12 col-md-6">
+                        <label asp-for="VisitDescription" class="form-label fw-semibold">وصف الزيارة</label>
+                        <textarea asp-for="VisitDescription" class="form-control" placeholder="يرجى وصف سبب الزيارة والأعراض بالتفصيل...">
+                        </textarea>
+                    </div>
+                    <div class="mb-3 col-12 col-md-6">
+                        <label asp-for="AdditionalNotes" class="form-label fw-semibold">ملاحظات إضافية</label>
+                        <textarea asp-for="AdditionalNotes" class="form-control" placeholder="أي ملاحظات إضافية أو توصيات...">
+                        </textarea>
+                    </div>
+                    
+                </div>
+                <div class="col-12 mt-3 text-center">
+                    <button type="submit" class="btn btn-primary px-4 rounded-pill">
+                        <i class="fas fa-save ms-2"></i> حفظ
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary px-4 rounded-pill">
+                        <i class="fas fa-arrow-right ms-2"></i> العودة
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

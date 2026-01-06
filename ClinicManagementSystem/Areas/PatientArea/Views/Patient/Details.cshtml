@@ -1,0 +1,19 @@
+﻿@model PatientDetailsDto
+
+<!-- Header -->
+<div class="d-flex flex-wrap justify-content-between align-items-start align-items-md-center mb-3 gap-3">
+    <div>
+        <h2 class="h4 mb-1 text-primary">
+            <i class="fa-solid fa-user me-2"></i> أهلا @Model.Name
+        </h2>
+        <small class="text-muted d-block">هنا يمكنك عرض بياناتك ومتابعة مواعيدك</small>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-area="PatientArea" asp-controller="Home" asp-action="Index"
+           class="btn btn-outline-secondary d-flex align-items-center">
+            <i class="fa-solid fa-arrow-rotate-left me-2"></i> عودة
+        </a>
+    </div>
+</div>
+<partial name="_PatientCard" model="@Model" />

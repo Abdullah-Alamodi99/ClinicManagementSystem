@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClinicManagementSystem</title>
+    <partial name="_VendorStylesPartial" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header>
+        <!-- Start Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-toggleable-lg navbar-light bg-white py-lg-0 border-bottom box-shadow fixed-top">
+            <div class="container">
+
+                <!-- Start logo -->
+                <a class="navbar-brand fw-bold" asp-area="VisitorArea" asp-controller="Home" asp-action="Index">
+                    <img src="/images/logo/logo.webp" class="logo-img"/>
+                    <span class="text-primary">عياد</span>تي
+                </a>
+                <!-- End logo -->
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a id="homeLink" class="nav-link text-dark fw-simibold" asp-area="VisitorArea" asp-controller="Home" asp-action="Index">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-simibold" href="/#doctors">الدكاترة</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-simibold" href="/#services">خدماتنا</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-simibold" href="/#who-we-are">من نحن</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-simibold" href="/#contact-us">تواصل معنا</a>
+                        </li>
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+        <!-- End Navbar -->
+
+    </header>
+    <main role="main" class="visitor-main main-content d-flex justify-content-center flex-column">
+        
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    <partial name="_LoadingSpinnerPartial" />
+    <partial name="_ErrorMessageModalPartial" />
+
+    <partial name="_VendorScriptsPartial" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

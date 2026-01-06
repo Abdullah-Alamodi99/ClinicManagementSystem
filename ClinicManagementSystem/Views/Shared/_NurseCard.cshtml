@@ -1,0 +1,122 @@
+﻿@model NurseCardDto
+@{
+    string area = RoleHelpers.GetAreaByRole(RoleHelpers.GetCurrentUserRole(User));
+}
+@if(Model == null)
+{
+    <div class="alert alert-warning">لا توجد بيانات لعرضها.</div>
+}
+else
+{
+    <div class="card border-0 shadow rounded-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-column flex-md-row align-items-center gap-3">
+
+                <!-- Nurse Image -->
+                <div class="text-center flex-shrink-0" style="width: 180px;">
+                    <div class="border rounded-circle p-2 circle-img-container bg-white shadow-sm">
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="/images/nurses/@Model.ImageUrl"
+                                 class="circle-img" alt="doctor" />
+                        }
+                        else
+                        {
+                            <img src="/images/person-placeholder/@(Model.Gender == 'm' ? "Male.webp" : "FeMale.webp")"
+                                 class="circle-img"
+                                 alt="doctor" />
+                        }
+                    </div>
+                </div>
+
+                <!-- Nurse Info -->
+                <div class="flex-grow-1 w-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h3 class="h5 mb-1 text-primary">@Model.Name</h3>
+                            <div class="text-muted small">@Model.Specialty</div>
+                        </div>
+                        <div class="text-end">
+                            @if (User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Doctor))
+                            {
+                                <a asp-area="@(User.IsInRole(SD.Role_Admin) ? "Admin" : "NurseArea")"
+                                   asp-controller="Nurse"
+                                   asp-action="Edit"
+                                   asp-route-id="@Model.Id"
+                                   class="btn btn-sm btn-outline-primary"
+                                   style="border-radius: 20px;">
+                                    <i class="fa-solid fa-user-pen me-1"></i>
+                                    @(User.IsInRole(SD.Role_Admin) ? "تعديل بيانات الممرض/ة" : "تعديل بياناتك")
+                                </a>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Nurse Basic Details -->
+                    <div class="row mt-3 gy-2">
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">رقم الترخيص</div>
+                            <div class="fw-semibold">
+                                @if (!string.IsNullOrEmpty(Model.LicenseNumber))
+                                {
+                                    @Model.LicenseNumber
+                                    <a class="ms-2 text-decoration-none" href="javascript:void(0);" onclick="navigator.clipboard.writeText('@Model.LicenseNumber')" title="نسخ">
+                                        <i class="fa-regular fa-copy small text-muted"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">غير موجود</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">الرقم الوطني</div>
+                            <div class="fw-semibold">@Model.NationalNo</div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">تاريخ الميلاد</div>
+                            <div class="fw-semibold">@(Model.DateOfBirth?.ToString("yyyy-MM-dd") ?? "-")</div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">الجنس</div>
+                            <div class="fw-semibold">@(Model.Gender == 'm' ? "ذكر" : "أنثى")</div>
+                        </div>
+
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">الهاتف</div>
+                            <div class="fw-semibold">@Model.PhoneNumber</div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">البريد الإلكتروني</div>
+                            <div class="fw-semibold">@(string.IsNullOrEmpty(Model.Email) ? "لا يوجد" : Model.Email)</div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">العنوان</div>
+                            <div class="fw-semibold">@(string.IsNullOrEmpty(Model.Address) ? "غير محدد" : Model.Address)</div>
+                        </div>
+                    </div>
+
+                    <!-- Actions and Stats -->
+                    <div class="mt-4 d-flex flex-wrap align-items-center gap-2">
+                        <a class="btn btn-sm btn-outline-secondary px-3"
+                           asp-area="@area" asp-controller="Appointment" asp-action="ListToday"
+                           style="border-radius: 20px;">
+                            <i class="fa-solid fa-calendar-days me-1"></i> عرض مواعيد اليوم
+                        </a>
+                    </div>
+
+                    <!-- About Section -->
+                    <div class="mt-4">
+                        <h6 class="small text-muted mb-1 fw-semibold">
+                            <i class="fa-solid fa-user-pen me-1 text-primary"></i> عن الممرض
+                        </h6>
+                        <p class="mb-0 text-muted doctor-card-about">
+                            @(!string.IsNullOrEmpty(Model.About) ? Model.About : "لا توجد معلومات متاحة.")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

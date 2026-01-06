@@ -1,0 +1,44 @@
+﻿@using ClinicManagement.Utility.StaticData
+
+@model DataTableVM
+
+@{
+        // Role configuration dictionary
+        var roleConfigs = new Dictionary<string, object> {
+            { SD.Role_Admin, new { showPatient = Model.ShowPatient, showDoctor = Model.ShowDoctor, actions = new[] { "view", "delete","view doctor", "view patient", "view vitalsign" } } },
+            { SD.Role_Doctor, new { showPatient = true, showDoctor = false, actions = new[] { "view", "edit", "prescription","view patient","view vitalsign" } } },
+            { SD.Role_Patient, new { showPatient = false, showDoctor = true, actions = new[] { "view", "view doctor", "view vitalsign" } } },
+        };
+
+    if (User.IsInRole(SD.Role_Admin))
+    {
+        ViewData["ActivePage"] = AdminNavPages.MedicalRecords;
+    }
+
+    else if (User.IsInRole(SD.Role_Doctor))
+    {
+        ViewData["ActivePage"] = DoctorNavPages.MedicalRecords;
+    }
+}
+
+<div id="user-info"
+     data-role="@Model.Role"
+     data-area="@Model.Area"
+     data-url="@Model.ApiUrl"
+     data-role-config='@Html.Raw(JsonSerializer.Serialize(roleConfigs))'
+     hidden>
+</div>
+
+<div class="bg-white rounded p-3 shadow">
+    <h3 class="h5 text-center mb-4 text-gray-700">السجلات الطبية</h3>
+    <table id="tblData" class="table table-striped table-borderless text-nowrap pt-1 w-100">
+        <thead class="table-primary">
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/shared/date-utils.js"></script>
+    <script src="/js/medical-record.js"></script>
+}

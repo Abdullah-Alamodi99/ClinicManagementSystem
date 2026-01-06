@@ -1,0 +1,115 @@
+﻿@using Microsoft.AspNetCore.Identity
+@{
+    Layout = null;
+    var title = ViewData["Title"] ?? "Nurse Area";
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - ClinicManagementSystem</title>
+    <partial name="_VendorStylesPartial" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="d-flex flex-column min-vh-100 nurse-area-body">
+    <header class="navbar sticky-top bg-white flex-md-nowrap justify-content-md-start py-0 shadow" data-bs-theme="white">
+        <div class="container-fluid">
+            <a class="navbar-brand bg-white fw-bold col-md-3 col-lg-2 me-0 px-3 fs-6" asp-area="NurseArea" asp-controller="Home" asp-action="Index">
+                <img src="/images/logo/logo.webp" class="logo-img me-2" alt="logo" />
+                <span class="text-primary">عياد</span>تي
+            </a>
+
+            <div class="d-flex align-items-center ms-auto">
+                <div id="bill-container" class="me-3">
+                    <div class="bill-notification">
+                        <partial name="_NotificationsPartial" />
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="profileMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user-circle fa-lg"></i>
+                        <span class="ms-2 d-none d-md-inline">أهلا @User?.Identity?.Name</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileMenuBtn">
+                        <li><a class="dropdown-item" asp-area="NurseArea" asp-controller="Nurse" asp-action="Profile"><i class="fas fa-user fa-sm fa-fw me-2"></i>الملف الشخصي</a></li>
+                        <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index"><i class="fas fa-cog fa-sm fa-fw me-2"></i>الإعدادات</a></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="m-0" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "VisitorArea" })">
+                                <button type="submit" class="dropdown-item"><i class="fas fa-sign-out-alt fa-sm fa-fw me-2"></i>تسجيل الخروج</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+
+                <ul class="navbar-nav flex-row d-md-none">
+                    <li class="nav-item text-nowrap">
+                        <button class="nav-link px-3 text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="تبديل التنقل">
+                            <i class="fa-solid fa-bars text-dark"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="d-lg-flex flex-lg-column flex-lg-grow-1">
+        <!-- leave space for fixed navbar -->
+        <!-- Sidebar (fixed) -->
+        <div class="row h-100 flex-lg-grow-1 g-0">
+
+            <aside class="sidebar p-0 fixed-sidebar bg-white">
+                <div class="offcanvas-md offcanvas-end bg-white" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+                    <!-- Sidebar Header -->
+                    <div class="offcanvas-header bg-white border-bottom px-4 py-3">
+                        <a class="navbar-brand bg-white fw-bold" id="sidebarMenuLabel" href="#">
+                            <img src="/images/logo/logo.webp" class="logo-img" alt="logo-img" />
+                            <span class="text-primary">عياد</span>تي
+                        </a>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="يغلق"></button>
+                    </div>
+                    <!-- Sidebar Body -->
+                    <div class="offcanvas-body bg-white d-md-flex flex-column p-0 pt-3 overflow-y-auto sidebar-body mx-2">
+                        <nav class="nav flex-column sidebar-menu">
+                            <a class="nav-link d-flex align-items-center @NurseNavPages.DashboardNavClass(ViewContext)" asp-area="NurseArea" asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> لوحة القيادة</a>
+                            <a class="nav-link d-flex align-items-center @NurseNavPages.AppointmentsNavClass(ViewContext)" asp-area="NurseArea" asp-controller="Appointment" asp-action="Index"><i class="fas fa-calendar-check"></i> المواعيد</a>
+                            <a class="nav-link d-flex align-items-center @NurseNavPages.DoctorsNavClass(ViewContext)" asp-area="NurseArea" asp-controller="Doctor" asp-action="Index"><i class="fas fa-user-doctor"></i> الدكاترة</a>
+                            <a class="nav-link d-flex align-items-center @NurseNavPages.PatientsNavClass(ViewContext)" asp-area="NurseArea" asp-controller="Patient" asp-action="Index"><i class="fas fa-users"></i> المرضى</a>
+                            <a class="nav-link d-flex align-items-center @NurseNavPages.VitalSignsNavClass(ViewContext)" asp-area="NurseArea" asp-controller="VitalSign" asp-action="Index"><i class="fas fa-heartbeat"></i> القياسات الحيوية</a>
+                            <hr class="my-3 mx-3">
+                            <a asp-area="Identity" asp-page="/Account/Manage/Index" class="nav-link fw-semibold @NurseNavPages.ManageAccountNavClass(ViewContext)"><i class="fas fa-cog"></i>إعدادات الحساب</a>
+                            <div class="nav-item">
+                                <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "VisitorArea" })">
+                                    <button id="logout" type="submit" class="nav-link fw-semibold w-100 text-start d-flex align-items-center gap-2">
+                                        <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                                    </button>
+                                </form>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+                
+            </aside>
+            <!-- Main content -->
+            <main class="nurse-main flex-grow-1 ms-sm-auto pt-sm-6 pt-md-4 pb-3">
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <partial name="_Footer" />
+
+    <!--Spinner-->
+
+    <partial name="_LoadingSpinnerPartial" />
+    <partial name="_ErrorMessageModalPartial" />
+
+    <partial name="_VendorScriptsPartial" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

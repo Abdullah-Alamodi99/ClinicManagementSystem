@@ -1,0 +1,77 @@
+﻿@page
+@model DemoLoginModel
+@{
+    ViewData["Title"] = "تسجيل الدخول - حساب تجريبي";
+}
+
+
+<div class="container py-5">
+    <div class="bg-white shadow p-3">
+        <div class="demo-hero d-flex align-items-center gap-3 mb-3">
+            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width:72px;height:72px;">
+                <i class="fas fa-flask fa-2x text-primary"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h3 class="mb-1">حسابات تجريبية</h3>
+                <div class="meta-muted">اختر حساباً لتسجيل الدخول مباشرةً كمستخدم تجريبي.</div>
+            </div>
+            <div class="ms-auto d-none d-md-block">
+                <a asp-page="/Account/Login" class="btn btn-outline-secondary btn-sm">الرجوع لتسجيل الدخول العادي</a>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var u in Model.DemoAccounts)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <form method="post" asp-page="DemoLogin" class="h-100">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="DemoKey" value="@u.Key" />
+
+                        <div class="card demo-card h-100 border-0 shadow">
+                            <div class="card-body d-flex flex-column">
+                                @{
+                                    string bgClass = u.Role == SD.Role_Admin ? "bg-admin" : u.Role == SD.Role_Doctor ? "bg-doctor" : u.Role == SD.Role_Nurse ? "bg-nurse" : "bg-patient";
+                                }
+                                <div class="d-flex align-items-center gap-3">
+                                    <div>
+                                        <div class="role-badge @bgClass">
+                                            @if (u.Role == SD.Role_Admin)
+                                            {
+                                                <i class="fas fa-user-shield"></i>
+                                            }
+                                            else if (u.Role == SD.Role_Doctor)
+                                            {
+                                                <i class="fas fa-user-md"></i>
+                                            }
+                                            else if (u.Role == SD.Role_Nurse)
+                                            {
+                                                <i class="fas fa-user-nurse"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-user"></i>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold">@u.DisplayName</div>
+                                        <div class="meta-muted text-truncate">@u.UserName</div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 d-grid">
+                                    <button type="submit" class="btn text-white @bgClass">تجربة الحساب</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            }
+        </div>
+
+        <div class="mt-3 text-muted small">
+            ملاحظة: سيتم تسجيلك مباشرةً كحساب تجريبي بدون إدخال كلمة مرور. قم باستخدام الحسابات اعلاه لأختبار وفحص وظائف النظام.
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,74 @@
+﻿@model Prescription
+
+@{
+    var actionName = Model.Id == 0 ? "إضافة وصفة طبية" : "تعديل وصفة طبية";
+}
+
+<div class="container">
+    <div class="card shadow rounded-4 border-0">
+        <div class="card-header bg-primary text-white rounded-top-4 py-3">
+            
+            <h5 class="mb-0 text-center fs-5">
+                <i class="fas fa-file-prescription "></i> @actionName
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <form method="post" class="row g-3">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="MedicalRecordID" />
+
+                <div class="col-md-6">
+                    <label asp-for="MedicationName" class="form-label fw-semibold">اسم العلاج</label>
+                    <input asp-for="MedicationName" class="form-control" />
+                    <span asp-validation-for="MedicationName" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Dosage" class="form-label fw-semibold">نوع الجرعة</label>
+                    <input asp-for="Dosage" class="form-control" />
+                    <span asp-validation-for="Dosage" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Frequency" class="form-label fw-semibold">مدة تكرار الجرعة</label>
+                    <input asp-for="Frequency" class="form-control" />
+                    <span asp-validation-for="Frequency" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="StartDate" class="form-label fw-semibold">تاريخ بداية العلاج</label>
+                    <input asp-for="StartDate" class="form-control" type="date" />
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="EndDate" class="form-label fw-semibold">تاريخ نهاية العلاج</label>
+                    <input asp-for="EndDate" class="form-control" type="date" />
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="SpecialInstructions" class="form-label fw-semibold">تعليمات خاصة</label>
+                    <textarea asp-for="SpecialInstructions" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="SpecialInstructions" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary px-4 rounded-pill">
+                        <i class="fas fa-save ms-2"></i> حفظ
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary px-4 rounded-pill">
+                        <i class="fas fa-arrow-right ms-2"></i> العودة
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

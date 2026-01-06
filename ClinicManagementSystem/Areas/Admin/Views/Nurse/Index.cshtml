@@ -1,0 +1,38 @@
+﻿@model DataTableVM
+@{
+    ViewData["ActivePage"] = AdminNavPages.Nurses;
+}
+@* passing api url to nurses js file *@
+<div id="apiUrl" data-api-url="@Model.ApiUrl" hidden>
+</div>
+
+<div class="table-responsive bg-white rounded p-3 shadow">
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <h5 class="h3 mb-0 text-gray-700">قائمة الممرضين</h5>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary">
+            <i class="fa-solid fa-user-doctor me-1"></i> أضافة ممرض
+        </a>
+    </div>
+
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1">
+        <thead class="table-primary">
+            <tr>
+                <th></th>
+                <th></th>
+                <th>رقم الترخيص</th>
+                <th>الاسم</th>
+                <th>التخصص</th>
+                <th>تاريخ الميلاد</th>
+                <th>الجنس</th>
+                <th>حالة الحساب</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/shared/date-utils.js"></script>
+    <script src="/js/nurses.js"></script>
+}

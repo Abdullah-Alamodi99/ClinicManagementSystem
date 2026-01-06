@@ -1,0 +1,38 @@
+﻿@model RescheduleAppointmentVM
+@{
+    bool isRescheduling = Model.Appointment.Id != 0;
+}
+<div class="container">
+    <div class="row">
+        <partial name="_BookAppointment" model="@Model" />
+    </div>
+</div>
+@section Scripts {
+    <script src="/js/shared/appointment-utils.js"></script>
+    <script>
+        $(document).ready(function () {
+            var doctorId = $("#doctorId").val();
+            AppointmentUtils.loadAvailability(doctorId, true);
+
+            // Client-side validation: require Reason when current user is Admin
+            if(@isRescheduling.ToString().ToLower()){
+                $('#bookAppointmentForm').on('submit', function (e) {
+                var role = $('#user-role').data('role');
+                var reason = $('textarea[name="Reason"]').val();
+                if (role === 'Admin' && (!reason || reason.trim().length ===0)) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'الرجاء إدخال سبب',
+                        text: 'المسؤول يجب أن يكتب سببًا لإجراء إعادة الجدولة.'
+                    });
+                    return false;
+                }
+                return true;
+            });
+            }
+            
+        });
+    </script>
+    <script src="~/js/book-appointment.js"></script>
+}

@@ -1,0 +1,456 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AppointmentNotFound" xml:space="preserve">
+    <value>الموعد غير موجود</value>
+  </data>
+  <data name="Error_CannotEditNationalNo" xml:space="preserve">
+    <value>"لا يمكن تعديل رقم الهوية الوطنية</value>
+  </data>
+  <data name="Error_DoctorNotFound" xml:space="preserve">
+    <value>الدكتور غير موجود</value>
+  </data>
+  <data name="Error_AddAppointment" xml:space="preserve">
+    <value>حدث خطأ! تعذر أضافة موعد</value>
+  </data>
+  <data name="Error_AddDoctor" xml:space="preserve">
+    <value>حدث خطأ! تعذر إضافة الدكتور</value>
+  </data>
+  <data name="Error_AddPrescription" xml:space="preserve">
+    <value>حدث خطأ!  تعذر إضافة الوصفة الطبية</value>
+  </data>
+  <data name="Error_AddMedicalRecord" xml:space="preserve">
+    <value>حدث خطأ! تعذر إضافة السجل الطبي</value>
+  </data>
+  <data name="Error_AppointmentBooked" xml:space="preserve">
+    <value>الموعد محجوز بالفعل! أختر موعد اخر</value>
+  </data>
+  <data name="Error_AppointmentCancelledBefore" xml:space="preserve">
+    <value>تم إلغاء الموعد مسبقاً</value>
+  </data>
+  <data name="Error_AppointmentCompleted" xml:space="preserve">
+    <value>الموعد مكتمل لذلك لا يمكن الغاءه</value>
+  </data>
+  <data name="Error_CancelAppointment" xml:space="preserve">
+    <value>حدث خطأ! لا يمكن الغاء الموعد</value>
+  </data>
+  <data name="Error_CannotBookAppointment" xml:space="preserve">
+    <value>لا يمكنك حجز موعد في هذا اليوم أو الوقت</value>
+  </data>
+  <data name="Error_CannotCancelAppointment" xml:space="preserve">
+    <value>لا يمكن إلغاء الموعد قبل وقت قصير من بدئه</value>
+  </data>
+  <data name="Error_CannotCreateMedicalRecord" xml:space="preserve">
+    <value>لا يمكن إنشاء سجل طبي لهذا الموعد لأنه يحتوي بالفعل على سجل طبي</value>
+  </data>
+  <data name="Error_CannotDeleteMedRecordForCompletedAppointment" xml:space="preserve">
+    <value>لا يمكن حذف السجل الطبي لأن الموعد مكتمل</value>
+  </data>
+  <data name="Error_ReschedulingNotAllowed" xml:space="preserve">
+    <value>لا يمكن إعادة جدولة الموعد. يُسمح بإعادة الجدولة فقط للمواعيد المؤكدة وقبل الموعد ب 6 ساعات</value>
+  </data>
+  <data name="Error_Contact_Message" xml:space="preserve">
+    <value>حدث خطأ! تعذر أرسال الرسالة</value>
+  </data>
+  <data name="Error_DeleteImg" xml:space="preserve">
+    <value> تعذر حذف الصورة الشخصية</value>
+  </data>
+  <data name="Error_DeleteMedicalRecordRecord" xml:space="preserve">
+    <value>حدث خطأ! لا يمكن حذف السجل الطبي</value>
+  </data>
+  <data name="Error_DoctorHasDependencies" xml:space="preserve">
+    <value>فشل الحذف ! الدكتور مرتبط به بيانات اخرى</value>
+  </data>
+  <data name="Error_FailedToCancelAppointment" xml:space="preserve">
+    <value>تعذر الغاء الموعد</value>
+  </data>
+  <data name="Error_Login" xml:space="preserve">
+    <value>تعذر تسجيل الدخول! حاول مرة أخرى</value>
+  </data>
+  <data name="Error_NationalNoExists" xml:space="preserve">
+    <value>رقم الهوية المدخل مستخدم بالفعل من قبل شخص آخر.</value>
+  </data>
+  <data name="Error_PatientHasDependencies" xml:space="preserve">
+    <value>فشل الحذف ! المريض مرتبط به بيانات اخرى</value>
+  </data>
+  <data name="Error_PersonExist" xml:space="preserve">
+    <value>الشخص موجود مسبقا</value>
+  </data>
+  <data name="Error_PrescriptionHasDependencies" xml:space="preserve">
+    <value>حدث خطأ! لا يمكن حذف الوصفة الطبية لوجود بيانات مرتبطة به</value>
+  </data>
+  <data name="Error_RecordHasDependencies" xml:space="preserve">
+    <value>حدث خطأ! لا يمكن حذف السجل الطبي لوجود بيانات مرتبطة به</value>
+  </data>
+  <data name="Error_Registration" xml:space="preserve">
+    <value>حدث خطأ أثناء عملية التسجيل، يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Error_UpdateAppointment" xml:space="preserve">
+    <value>حدث خطأ! تعذر تعديل الموعد</value>
+  </data>
+  <data name="Error_UpdateDoctor" xml:space="preserve">
+    <value>حدث خطأ! تعذر تحديث بيانات الدكتور</value>
+  </data>
+  <data name="Error_UpdatePrescription" xml:space="preserve">
+    <value>حدث خطأ!  تعذر تحديث الوصفة الطبية</value>
+  </data>
+  <data name="Error_UpdateRecord" xml:space="preserve">
+    <value>حدث خطأ! تعذر تحديث السجل الطبي</value>
+  </data>
+  <data name="FaildToDeleteAppointment" xml:space="preserve">
+    <value>تعذر حذف الموعد! حاول مرة أخرى</value>
+  </data>
+  <data name="Forbid" xml:space="preserve">
+    <value>ليس لديك الصلاحية للوصول إلى هذه البيانات</value>
+  </data>
+  <data name="Invalid_Login" xml:space="preserve">
+    <value>أسم المستخدم/كلمة السر غير صحيحة</value>
+  </data>
+  <data name="Error_ModelStateInvalid" xml:space="preserve">
+    <value>حدث خطأ أثناء إدخال البيانات. يرجى التحقق من الحقول والمحاولة مرة أخرى</value>
+  </data>
+  <data name="Error_NoImageToDelete" xml:space="preserve">
+    <value>لم يتم العثور على صورة لحذفها</value>
+  </data>
+  <data name="Passwoed_Required" xml:space="preserve">
+    <value>كلمة السر مطلوبة</value>
+  </data>
+  <data name="Patient_NotFound" xml:space="preserve">
+    <value>المريض غير موجود</value>
+  </data>
+  <data name="Error_PrescriptionNotFound" xml:space="preserve">
+    <value>الوصفة الطبية غير موجوده</value>
+  </data>
+  <data name="ReasonRequiredForHardDelete" xml:space="preserve">
+    <value>سبب الحذف النهائى مطلوب</value>
+  </data>
+  <data name="Error_MedicalRecordNotFound" xml:space="preserve">
+    <value>السجل الطبي غير موجود</value>
+  </data>
+  <data name="Error_SaveFaild" xml:space="preserve">
+    <value>حدث خطأ أثناء حفظ البيانات</value>
+  </data>
+  <data name="Success_AddAppointment" xml:space="preserve">
+    <value>تم أضافة الموعد بنجاح</value>
+  </data>
+  <data name="Success_AddDoctor" xml:space="preserve">
+    <value>تم إضافة الدكتور بنجاح</value>
+  </data>
+  <data name="Success_AddPrescription" xml:space="preserve">
+    <value>تم إضافة الوصفة الطبية بنجاح</value>
+  </data>
+  <data name="Success_AddRecord" xml:space="preserve">
+    <value>تم إضافة السجل الطبي بنجاح</value>
+  </data>
+  <data name="Success_CancelAppointment" xml:space="preserve">
+    <value>تم الغاء الموعد بنجاح</value>
+  </data>
+  <data name="Success_ChangePassword" xml:space="preserve">
+    <value>تم تغيير كلمة السر بنجاح</value>
+  </data>
+  <data name="Success_Contact_Message" xml:space="preserve">
+    <value>تم إرسال الرسالة بنجاح. سيتم الرد في اقرب وقت</value>
+  </data>
+  <data name="Success_DeleteAppointment" xml:space="preserve">
+    <value>تم حذف الموعد بنجاح</value>
+  </data>
+  <data name="Success_DeleteDoctor" xml:space="preserve">
+    <value>تم حذف الدكتور بنجاح</value>
+  </data>
+  <data name="Success_DeleteImg" xml:space="preserve">
+    <value>تم حذف الصورة الشخصية بنجاح</value>
+  </data>
+  <data name="Success_DeletePatient" xml:space="preserve">
+    <value>تم حذف المريض بنجاح</value>
+  </data>
+  <data name="Success_DeletePrescription" xml:space="preserve">
+    <value>تم حذف الوصفة الطبية بنجاح</value>
+  </data>
+  <data name="Success_DeleteMedicalRecord" xml:space="preserve">
+    <value>تم حذف السجل الطبي بنجاح</value>
+  </data>
+  <data name="Success_HardDeleteAppointment" xml:space="preserve">
+    <value>تم حذف الموعد بشكل نهائي بنجاح</value>
+  </data>
+  <data name="Success_Login" xml:space="preserve">
+    <value>تم تسجيل الدخول بنجاح</value>
+  </data>
+  <data name="Success_Registration" xml:space="preserve">
+    <value>تم إنشاء الحساب بنجاح. يمكنك الآن تسجيل الدخول إلى النظام.</value>
+  </data>
+  <data name="Success_UpdateAppointment" xml:space="preserve">
+    <value>تم تعديل الموعد بنجاح</value>
+  </data>
+  <data name="Success_UpdateDoctor" xml:space="preserve">
+    <value>تم تحديث بيانات الدكتور بنجاح</value>
+  </data>
+  <data name="Success_UpdatePatient" xml:space="preserve">
+    <value>تم تحديث البيانات بنجاح</value>
+  </data>
+  <data name="Success_UpdatePrescription" xml:space="preserve">
+    <value>تم تحديث الوصفة الطبية بنجاح</value>
+  </data>
+  <data name="Success_UpdateRecord" xml:space="preserve">
+    <value>تم تحديث السجل الطبي بنجاح</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>يجب تسجيل الدخول إلى النظام</value>
+  </data>
+  <data name="Unknown_Appointment" xml:space="preserve">
+    <value>الموعد غير موجود</value>
+  </data>
+  <data name="Unknown_Doctor" xml:space="preserve">
+    <value>الدكتور غير معروف</value>
+  </data>
+  <data name="Unknown_Patient" xml:space="preserve">
+    <value>المريض غير معروف</value>
+  </data>
+  <data name="UserName_Required" xml:space="preserve">
+    <value>أسم المستخدم مطلوب</value>
+  </data>
+  <data name="Error_ToggleActive" xml:space="preserve">
+    <value>حدث خطأ أثناء تغيير حالة التفعيل للمستخدم</value>
+  </data>
+  <data name="Success_Activate" xml:space="preserve">
+    <value>تم تفعيل حساب المستخدم</value>
+  </data>
+  <data name="Success_Deactivate" xml:space="preserve">
+    <value>تم تجميد حساب المستخدم</value>
+  </data>
+  <data name="Inactive_User" xml:space="preserve">
+    <value>حساب المستخدم غير نشط. الرجاء التواصل مع الإدارة لتفعيله</value>
+  </data>
+  <data name="Error_DeletePrescription" xml:space="preserve">
+    <value>تم حذف الوصفة الطبية بنجاح</value>
+  </data>
+  <data name="Error_AppointmentHasRelatedData" xml:space="preserve">
+    <value>تعذّر حذف الموعد لأنه مرتبط بسجلات أخرى في النظام</value>
+  </data>
+  <data name="Error_UpdateNurse" xml:space="preserve">
+    <value>تعذر تحديث بيانات الممرض</value>
+  </data>
+  <data name="Success_UpdateNurse" xml:space="preserve">
+    <value>تم تحديث بيانات الممرض/ة بنجاح</value>
+  </data>
+  <data name="Success_AddNurse" xml:space="preserve">
+    <value>تم أضافة الممرض/ة بنجاح</value>
+  </data>
+  <data name="Error_AddNurse" xml:space="preserve">
+    <value>تعذر أضافة الممرض/ة</value>
+  </data>
+  <data name="Error_NurseNotFound" xml:space="preserve">
+    <value>الممرض/ة غير موجود</value>
+  </data>
+  <data name="Error_UpdateMedicalHistory" xml:space="preserve">
+    <value>حدث خطأ! تعذر تحديث التاريخ الطبي للمريض</value>
+  </data>
+  <data name="Success_UpdateMedicalHistory" xml:space="preserve">
+    <value>تم تحديث التاريخ الطبي للمريض بنجاح</value>
+  </data>
+  <data name="Error_CannotModifyDeletedPrescription" xml:space="preserve">
+    <value>لا يمكن تعديل وصفة طبية تم حذفها</value>
+  </data>
+  <data name="Error_PrescriptionAlreadyCancelled" xml:space="preserve">
+    <value>تم إلغاء هذه الوصفة الطبية مسبقًا</value>
+  </data>
+  <data name="Error_CancellationReasonRequired" xml:space="preserve">
+    <value>يجب إدخال سبب الإلغاء</value>
+  </data>
+  <data name="Error_CancelPrescription" xml:space="preserve">
+    <value>حدث خطأ أثناء محاولة إلغاء الوصفة الطبية</value>
+  </data>
+  <data name="Error_PrescriptionAlreadyDeleted" xml:space="preserve">
+    <value>تم حذف الوصفة الطبية مسبقًا</value>
+  </data>
+  <data name="Error_DeletionReasonRequired" xml:space="preserve">
+    <value>يجب إدخال سبب الحذف</value>
+  </data>
+  <data name="Success_CancelPrescription" xml:space="preserve">
+    <value>تم إلغاء الوصفة الطبية بنجاح</value>
+  </data>
+  <data name="Error_OnlyDoctorsCanEditMedicalHistory" xml:space="preserve">
+    <value>يُسمح للطبيب فقط بتعديل التاريخ الطبي للمريض</value>
+  </data>
+  <data name="Error_DeleteMedicalRecord" xml:space="preserve">
+    <value>تعذر حذف السجل الطبي</value>
+  </data>
+  <data name="Error_MedicalRecordAlreadyDeleted" xml:space="preserve">
+    <value>لا يمكن إتمام العملية لأن السجل الطبي تم حذفه سابقًا.</value>
+  </data>
+  <data name="Error_AppointmentAlreadyDeleted" xml:space="preserve">
+    <value>لا يمكن إجراء هذا الإجراء لأن الموعد تم حذفه سابقًا</value>
+  </data>
+  <data name="Error_AppointmentDeleted" xml:space="preserve">
+    <value>لا يمكن إجراء هذه العملية لأن الموعد محذوف</value>
+  </data>
+  <data name="Error_AppointmentCancelled" xml:space="preserve">
+    <value>لا يمكن تنفيذ هذه العملية لأن الموعد ملغى</value>
+  </data>
+  <data name="Success_AddVitalSign" xml:space="preserve">
+    <value>تم أضافة القياس الحيوي بنجاح</value>
+  </data>
+  <data name="Error_AddVitalSign" xml:space="preserve">
+    <value>تعذر أضافة القياس الحيوي</value>
+  </data>
+  <data name="Success_UpdateVitalSign" xml:space="preserve">
+    <value>تم تعديل القياس الحيوي بنجاح</value>
+  </data>
+  <data name="Error_UpdateVitalSign" xml:space="preserve">
+    <value>تعذر تعديل القياس الحيوي</value>
+  </data>
+  <data name="Error_CannotEditLicenseNo" xml:space="preserve">
+    <value>لا يمكن تعديل رقم الترخيص</value>
+  </data>
+  <data name="Error_CannotEditSpecialty" xml:space="preserve">
+    <value>لا يمكن تعديل التخصص الطبي</value>
+  </data>
+  <data name="Error_CannotEditNurseAbout" xml:space="preserve">
+    <value>لا يمكن تعديل نبذة عن الممرض/ة</value>
+  </data>
+  <data name="Error_CannotEditDoctorAbout" xml:space="preserve">
+    <value>لا يمكن تعديل نبذة عن الممرض/ة</value>
+  </data>
+  <data name="Success_CheckedInStatus" xml:space="preserve">
+    <value>تم تسجيل حضور المريض بنجاح</value>
+  </data>
+  <data name="Error_CheckedInStatus" xml:space="preserve">
+    <value>تعذر تسجيل حضور المريض</value>
+  </data>
+  <data name="Error_AppointmentStatusCheckinOrCompleted" xml:space="preserve">
+    <value>تم تسجيل وصول المريض مسبقًا او ان الموعد مكتمل</value>
+  </data>
+  <data name="Warning_NoChanges" xml:space="preserve">
+    <value>لا يوجد أي تغيير ليتم تحديثه</value>
+  </data>
+  <data name="Error_VitalSignNotFound" xml:space="preserve">
+    <value>القياس الحيوي غير موجود</value>
+  </data>
+  <data name="Error_AppointmentSlotTaken" xml:space="preserve">
+    <value>عذرًا، هذا الموعد محجوز بالفعل. يرجى اختيار وقت آخر.</value>
+  </data>
+  <data name="DownloadPrescriptionSuccessMessage" xml:space="preserve">
+    <value>تم تنزيل الوصفة الطبية بنجاح</value>
+  </data>
+  <data name="Error_ExportCancelledPrescription" xml:space="preserve">
+    <value>لا يمكن تصدير وصفة طبية ملغاة</value>
+  </data>
+  <data name="Error_ExportSoftDeletedPrescription" xml:space="preserve">
+    <value>لا يمكن تصدير وصفة طبية محذوفة</value>
+  </data>
+</root>

@@ -1,0 +1,40 @@
+﻿@model DataTableVM
+@{
+    if (User.IsInRole(SD.Role_Nurse))
+    {
+        ViewData["ActivePage"] = NurseNavPages.VitalSigns;
+    }
+}
+<div id="user-info"
+     data-role="@Model.Role"
+     data-area="@Model.Area"
+     data-url="@Model.ApiUrl"
+     hidden>
+</div>
+
+<div class="bg-white rounded p-3 shadow">
+
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <h5 class="h3 mb-0 text-gray-700">القياسات الحيوية</h5>
+    </div>
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1 w-100">
+        <thead class="table-primary">
+            <tr>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th>ضغط الدم</th>
+                <th>درجة الحرارة</th>
+                <th>معدل نبضات القلب</th>
+                <th>الوزن</th>
+                <th>ملاحظات الممرض/ة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/vital-signs.js"></script>
+}

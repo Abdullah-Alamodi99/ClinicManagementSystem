@@ -1,0 +1,23 @@
+﻿
+<div class="table-responsive bg-white rounded p-3 shadow">
+    <h3 class="h5 text-center mb-4 text-gray-700">قائمة المرضى</h3>
+    <input id="url" data-url="@ViewBag.Url" hidden />
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1">
+        <thead class="table-primary">
+            <tr>
+                <th>أسم المريض</th>
+                <th>الرقم الوطني</th>
+                <th>تاريخ الميلاد</th>
+                <th>الجنس</th>
+                <th>التاريخ الطبي</th>
+                <th>رقم الموعد</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/prescription.js"></script>
+}

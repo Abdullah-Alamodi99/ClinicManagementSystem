@@ -1,0 +1,60 @@
+﻿@using ClinicManagement.Utility.StaticData
+
+@model DataTableVM
+@{
+    // Role configuration dictionary
+    var roleConfigs = new Dictionary<string, object>
+    {
+        {SD.Role_Admin, new{ showPatient = Model.ShowPatient, showDoctor = Model.ShowDoctor, actions = new[]{"view", "view doctor", "view patient", "reschedule","cancel", "soft delete","hard delete" } } },
+        {SD.Role_Doctor, new{ showPatient = Model.ShowPatient, showDoctor = false, actions = new[]{"view", "view patient", "add medical record" } } },
+        {SD.Role_Patient, new{ showPatient = false, showDoctor = true, actions = new[]{"view", "reschedule","cancel" } } },
+        {SD.Role_Nurse, new{ showPatient = Model.ShowPatient, showDoctor = Model.ShowDoctor, actions = new[]{"view", "view doctor","view patient","add/edit vitalsign", "view vitalsign" } } },
+    };
+
+    string title = !User.IsInRole(SD.Role_Patient) 
+                    ? "قائمة المواعيد"
+                    : Model.listFilter == Appointment.eAppointmentList.Upcoming 
+                    ? "المواعيد القادمة"
+                    : Model.listFilter == Appointment.eAppointmentList.Past
+                    ? "المواعيد السابقة"
+                    : "قائمة كل المواعيد";
+
+    if (User.IsInRole(SD.Role_Admin))
+    {
+        ViewData["ActivePage"] = AdminNavPages.Appointments;
+    }
+
+    else if (User.IsInRole(SD.Role_Doctor))
+    {
+        ViewData["ActivePage"] = DoctorNavPages.Appointments;
+    }
+    else if (User.IsInRole(SD.Role_Nurse))
+    {
+        ViewData["ActivePage"] = NurseNavPages.Appointments;
+    }
+}
+
+<div id="user-info"
+     data-role="@Model.Role"
+     data-area="@Model.Area"
+     data-url="@Model.ApiUrl"
+     data-role-config='@Html.Raw(JsonSerializer.Serialize(roleConfigs))'
+     data-autoload="@Model.AutoLoad.ToString().ToLower()"
+     hidden>
+</div>
+
+<div class="bg-white rounded p-3 shadow">
+    <h3 class="h5 text-center mb-4 text-gray-700">@title</h3>
+    
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1 w-100">
+        <thead class="table-primary">
+        <tbody>
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="/js/shared/date-utils.js"></script>
+    <script src="/js/shared/appointment-actions.js"></script>
+    <script src="/js/appointment.js"></script>
+}

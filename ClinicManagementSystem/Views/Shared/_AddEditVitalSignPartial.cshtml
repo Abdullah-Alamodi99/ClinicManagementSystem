@@ -1,0 +1,98 @@
+﻿@model VitalSignDto
+@{
+    ViewData["Title"] = Model != null && Model.MedicalRecordId != 0 ? "تعديل القياس الحيوي" : "إضافة قياس حيوي";
+    string area = ViewContext.RouteData.Values["area"]?.ToString() ?? string.Empty;
+    var editAction = User.IsInRole(SD.Role_Doctor) ? "Edit" : User.IsInRole(SD.Role_Nurse) ? "AddEdit" : "Edit";
+    var backController = User.IsInRole(SD.Role_Nurse) ? "VitalSign" : "MedicalRecord";
+}
+
+<div class="vital-sign p-4">
+    <h2 class="mb-4">@ViewData["Title"]</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-area="@area" asp-controller="VitalSign" asp-action="@editAction" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3">
+                    <div class="col-lg-8">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">ضغط الدم</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-heartbeat"></i></span>
+                                    <input asp-for="BloodPressure" class="form-control" placeholder="مثال:120/80" />
+                                </div>
+                                <span asp-validation-for="BloodPressure" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">درجة الحرارة (°م)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-thermometer-half"></i></span>
+                                    <input asp-for="Temperature" type="number" step="0.1" min="30" max="45" class="form-control" placeholder="مثال:36.6" />
+                                </div>
+                                <span asp-validation-for="Temperature" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">معدل ضربات القلب (نبضة/دقيقة)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-heart"></i></span>
+                                    <input asp-for="HeartRate" type="number" min="20" max="220" class="form-control" placeholder="مثال:72" />
+                                </div>
+                                <span asp-validation-for="HeartRate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">الوزن (كغ)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-weight-scale"></i></span>
+                                    <input asp-for="Weight" type="number" step="0.1" min="0" class="form-control" placeholder="مثال:70.5" />
+                                </div>
+                                <span asp-validation-for="Weight" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label class="form-label">ملاحظات الممرضة</label>
+                            <textarea asp-for="NurseNotes" class="form-control" rows="5" placeholder="أدخل ملاحظات قصيرة..."></textarea>
+                            <span asp-validation-for="NurseNotes" class="text-danger small"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card border-0 bg-light p-3 h-100">
+                            <h6 class="mb-3">معلومات الموعد</h6>
+                            <dl class="row small">
+                                <dt class="col-5">رقم الموعد</dt>
+                                <dd class="col-7">@Model?.AppointmentId</dd>
+
+                                <dt class="col-5">رقم السجل</dt>
+                                <dd class="col-7">@(Model?.MedicalRecordId == 0 ? "لا يوجد سجل" : Model?.MedicalRecordId)</dd>
+
+                                <dt class="col-5">حفظ بسرعة</dt>
+                                <dd class="col-7">اضغط حفظ لتخزين القياس</dd>
+                            </dl>
+
+                            <hr />
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">حفظ القياس</button>
+                                <a asp-area="@area" asp-controller="@backController" asp-action="Index" class="btn btn-outline-secondary">إلغاء</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <input asp-for="AppointmentId" type="hidden" />
+                <input asp-for="MedicalRecordId" type="hidden" />
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

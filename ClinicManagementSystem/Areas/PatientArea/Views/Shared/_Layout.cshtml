@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClinicManagementSystem</title>
+    <partial name="_VendorStylesPartial" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="patient-area-body">
+    <header>
+        <!-- Start Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-toggleable-lg navbar-light bg-white py-lg-0 border-bottom box-shadow fixed-top">
+            <div class="container">
+
+                <!-- Start logo -->
+                <a class="navbar-brand fw-bold flex-grow-1 flex-lg-grow-0" asp-area="VisitorArea" asp-controller="Home" asp-action="Index">
+                    <img src="/images/logo/logo.webp" class="logo-img" />
+                    <span class="text-primary">عياد</span>تي
+                </a>
+                <!-- End logo -->
+
+                <div id="notifications-mobile" class="bill-notification d-flex d-lg-none align-items-center gap-3 pe-4">
+                    <partial name="_NotificationsPartial" />
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a asp-area="PatientArea" asp-controller="Home" asp-action="Index"
+                               id="homeLink" class="nav-link text-dark fw-simibold">الرئيسية</a>
+                        </li>
+                        <li class="dropdown">
+                            <button class="dropdown-toggle nav-link text-dark fw-simibold" type="button" id="actionMenuButton-1"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    المواعيد
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="actionMenuButton-1">
+                                <li>
+                                    <a asp-area="PatientArea" asp-controller="Appointment" asp-action="Index" asp-route-listFilter="@Appointment.eAppointmentList.Upcoming"
+                                       class="dropdown-item">
+                                        <i class="fas fa-calendar-check fa-sm fa-fw me-2 text-gray-400"></i> المواعيد القادمة
+                                    </a>
+                                </li>
+                                <li>
+                                    <a asp-area="PatientArea" asp-controller="Appointment" asp-action="Index" asp-route-listFilter="@Appointment.eAppointmentList.Past"
+                                       class="dropdown-item">
+                                        <i class="fas fa-history fa-sm fa-fw me-2 text-gray-400"></i> المواعيد السابقة
+                                    </a>
+                                </li>
+                                <li>
+                                    <a asp-area="PatientArea" asp-controller="Appointment" asp-action="Index" asp-route-listFilter="@Appointment.eAppointmentList.All"
+                                       class="dropdown-item">
+                                        <i class="fas fa-calendar-alt fa-sm fa-fw me-2 text-gray-400"></i> كل المواعيد
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="PatientArea" asp-controller="MedicalRecord" asp-action="Index"
+                            class="nav-link text-dark fw-simibold">السجلات الطبية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="PatientArea" asp-controller="Prescription" asp-action="Index"
+                            class="nav-link text-dark fw-simibold">الوصفات الطبية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-simibold" href="/#health-tips">نصائح صحية</a>
+                        </li>
+                    </ul>
+                    <div id="notifications-desktop" class="bill-notification d-none d-lg-flex align-items-center gap-3">
+                        <partial name="_NotificationsPartial" />
+                    </div>
+                    <div class="topbar-divider d-sm-none-override"></div>
+                    <div class="dropdown">
+                        <button class="btn btn-sm dropdown-toggle fw-semibold px-0" type="button" id="actionMenuButton-2"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                            @await Component.InvokeAsync("ProfileImage")
+                            أهلا @User!.Identity!.Name
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="actionMenuButton-2">
+                            <li>
+                                <a asp-area="PatientArea" asp-controller="Patient" asp-action="Profile" class="dropdown-item"><i class="fas fa-user fa-sm fa-fw me-2 text-gray-400"></i> الملف الشخصي</a>
+                            </li>
+                            <li>
+                                <a asp-area="Identity" asp-page="/Account/Manage/Index" class="dropdown-item"><i class="fas fa-cogs fa-sm fa-fw me-2 text-gray-400"></i> الإعدادات</a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                                    <button id="logout" type="submit" class="dropdown-item"><i class="fas fa-sign-out-alt fa-sm fa-fw me-2 text-gray-400"></i> تسجيل الخروج</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- End Navbar -->
+
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    <partial name="_LoadingSpinnerPartial" />
+    <partial name="_ErrorMessageModalPartial" />
+
+    <partial name="_VendorScriptsPartial" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

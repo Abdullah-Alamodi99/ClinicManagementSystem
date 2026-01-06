@@ -1,0 +1,145 @@
+﻿@model AppointmentDetailsDto
+@{
+    string status_bg = string.Empty;
+    switch (Model.Status)
+    {
+        case (byte)Appointment.eAppointmentStatus.Confirmed:
+            status_bg = "bg-primary";
+            break;
+        case (byte)Appointment.eAppointmentStatus.Cancelled:
+            status_bg = "bg-danger";
+            break;
+        case (byte)Appointment.eAppointmentStatus.CheckedIn:
+            status_bg = "bg-warning text-dark";
+            break;
+        case (byte)Appointment.eAppointmentStatus.Completed:
+            status_bg = "bg-success";
+            break;
+        default:
+            status_bg = "bg-secondary";
+            break;
+    }
+
+    string dateStr = Model.DateTime.ToString("yyyy-MM-dd");
+    string timeStr = Model.DateTime.ToString("hh:mm tt", new CultureInfo("ar"));
+    string datetimeLocal = Model.DateTime.ToString("f", new CultureInfo("ar"));
+    string relativeTime = GetRelativeTime(Model.DateTime);
+    string refNo = Model.Id.ToString();
+    string createdAt = $"{dateStr} {timeStr}";
+    string updatedAt = Model.ModifiedAt != null 
+                        ? Model.ModifiedAt.Value.ToString("yyyy-MM-dd hh:mm tt", new CultureInfo("ar"))
+                        : string.Empty;
+}
+
+<div class="container">
+    <div class="d-flex flex-column gap-4">
+        <div class="appointment-info">
+            <div class="card shadow bg-white rounded border-0">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h5 class="mb-0 text-primary">بيانات الموعد</h5>
+                            @if (Model.IsDeleted)
+                            {
+                                <span class="badge bg-danger">تم حذفه</span>
+                            }
+                        </div>
+                        <small class="text-muted">@datetimeLocal @(" • " + relativeTime)</small>
+                    </div>
+                    <div class="text-end">
+                        @if (!string.IsNullOrEmpty(refNo))
+                        {
+                            <small class="text-muted d-block">المرجع: <span class="fw-semibold">@refNo</span></small>
+                        }
+                        <span class="badge appointment-status @status_bg">@(((Appointment.eAppointmentStatus)Model.Status).GetStatusName())</span>
+                    </div>
+                </div>
+
+                <div class="card-body p-3">
+                    <div class="row gy-2">
+                        <div class="col-12 col-md-4">
+                            <label class="text-muted d-block">التاريخ</label>
+                            <div class="fw-semibold">@dateStr</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="text-muted d-block">الوقت</label>
+                            <div class="fw-semibold">@timeStr</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="text-muted d-block">حالة الموعد</label>
+                            <div><span class="badge appointment-status @status_bg">@(((Appointment.eAppointmentStatus)Model.Status).GetStatusName())</span></div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(createdAt))
+                        {
+                            <div class="col-12 col-md-4">
+                                <label class="text-muted d-block">تاريخ الإنشاء</label>
+                                <div class="fw-semibold">@createdAt</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(updatedAt))
+                {
+                    <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+                        <small class="text-muted">تم التحديث في تاريخ: @updatedAt</small>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <partial name="_PatientCard" model="@Model.Patient" />
+        <partial name="_DoctorCard" model="@Model.Doctor" />
+    </div>
+</div>
+
+<partial name="_EditMedicalHistoryModal" model="@Model.Patient" />
+
+@section Scripts {
+    <script src="/js/update-medicalHistory.js"></script>
+}
+
+@functions {
+
+    private string GetPropString(string name)
+    {
+        var pi = Model?.GetType().GetProperty(name);
+        if (pi == null) return null;
+        var val = pi.GetValue(Model);
+        return val?.ToString();
+    }
+
+    private string TryFormatDateTime(string val)
+    {
+        if (string.IsNullOrEmpty(val)) return null;
+        if (DateTime.TryParse(val, out var dt))
+        {
+            return dt.ToString("yyyy-MM-dd HH:mm", new CultureInfo("ar"));
+        }
+        return val;
+    }
+
+    private string Shorten(string text, int max)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+        return text.Length <= max ? text : text.Substring(0, max).Trim() + "…";
+    }
+
+    private string GetRelativeTime(DateTime target)
+    {
+        var now = DateTime.Now;
+        var ts = target - now;
+        bool future = ts.TotalSeconds > 0;
+        ts = future ? ts : ts.Duration();
+
+        if (ts.TotalDays >= 365) return future ? $"بعد {Math.Floor(ts.TotalDays / 365)} سنة" : $"منذ {Math.Floor(ts.TotalDays / 365)} سنة";
+        if (ts.TotalDays >= 30) return future ? $"بعد {Math.Floor(ts.TotalDays / 30)} شهر" : $"منذ {Math.Floor(ts.TotalDays / 30)} شهر";
+        if (ts.TotalDays >= 1) return future ? $"بعد {Math.Floor(ts.TotalDays)} يوم" : $"منذ {Math.Floor(ts.TotalDays)} يوم";
+        if (ts.TotalHours >= 1) return future ? $"بعد {Math.Floor(ts.TotalHours)} ساعة" : $"منذ {Math.Floor(ts.TotalHours)} ساعة";
+        if (ts.TotalMinutes >= 1) return future ? $"بعد {Math.Floor(ts.TotalMinutes)} دقيقة" : $"منذ {Math.Floor(ts.TotalMinutes)} دقيقة";
+        return future ? "بعد قليل" : "منذ قليل";
+    }
+}

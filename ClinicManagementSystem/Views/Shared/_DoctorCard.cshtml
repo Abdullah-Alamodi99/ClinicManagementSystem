@@ -1,0 +1,156 @@
+﻿@using ClinicManagement.Utility.Helpers
+@using ClinicManagement.Utility.StaticData
+@model DoctorDetailsDto
+@{
+    string area = RoleHelpers.GetAreaByRole(RoleHelpers.GetCurrentUserRole(User));
+}
+<div class="card border-0 shadow rounded-4">
+    <div class="card-body p-4">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-3">
+
+            <!-- Doctor Image -->
+            <div class="text-center flex-shrink-0" style="width: 180px;">
+                <div class="border rounded-circle p-2 circle-img-container bg-white shadow-sm">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="/images/doctors/@Model.ImageUrl"
+                             class="circle-img" alt="doctor" />
+                    }
+                    else
+                    {
+                        <img src="/images/person-placeholder/@(Model.Gender == 'm' ? "Male.webp" : "FeMale.webp")"
+                             class="circle-img"
+                             alt="doctor"
+                             />
+                    }
+                </div>
+            </div>
+
+            <!-- Doctor Info -->
+            <div class="flex-grow-1 w-100">
+                <div class="d-flex justify-content-between align-items-center flex-column flex-sm-row gap-2">
+                    <div>
+                        <h3 class="h5 mb-1 text-primary">د. @Model.Name</h3>
+                        <div class="text-muted small text-center text-sm-start">@Model.Specialization</div>
+                    </div>
+                    <div class="text-end">
+                        @if (User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Doctor))
+                        {
+                            <a asp-area="@area"
+                               asp-controller="Doctor"
+                               asp-action="Edit"
+                               asp-route-id="@Model.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fa-solid fa-user-pen me-1"></i>
+                                @(User.IsInRole(SD.Role_Admin) ? "تعديل بيانات الدكتور" : "تعديل بياناتك")
+                            </a>
+                        }
+                        @if (User.IsInRole(SD.Role_Admin))
+                        {
+                            <a href="/Identity/Account/Manage/Index?userId=@Model.UserId"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fa-solid fa-gear"></i> إعدادات الحساب
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <!-- Doctor Basic Details -->
+                <div class="row mt-3 gy-2">
+                    @if(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Doctor))
+                    {
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">الرقم الوطني</div>
+                            <div class="fw-semibold">@Model.NationalNo</div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">رقم الترخيص</div>
+                            <div class="fw-semibold">
+                                @if (!string.IsNullOrEmpty(Model.LicenseNumber))
+                                {
+                                    @Model.LicenseNumber
+                                    <a class="ms-2 text-decoration-none" href="javascript:void(0);" onclick="navigator.clipboard.writeText('@Model.LicenseNumber')" title="نسخ">
+                                        <i class="fa-regular fa-copy small text-muted"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">غير موجود</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="small text-muted">تاريخ الميلاد</div>
+                            <div class="fw-semibold">@(Model.DateOfBirth?.ToString("yyyy-MM-dd") ?? "-")</div>
+                        </div>
+                    }
+                    
+                    <div class="col-6 col-md-4">
+                        <div class="small text-muted">الجنس</div>
+                        <div class="fw-semibold">@(Model.Gender == 'm' ? "ذكر" : "أنثى")</div>
+                    </div>
+
+                    <div class="col-6 col-md-4">
+                        <div class="small text-muted">الهاتف</div>
+                        <div class="fw-semibold">@Model.PhoneNumber</div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="small text-muted">البريد الإلكتروني</div>
+                        <div class="fw-semibold">@(string.IsNullOrEmpty(Model.Email) ? "لا يوجد" : Model.Email)</div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="small text-muted">العنوان</div>
+                        <div class="fw-semibold">@(string.IsNullOrEmpty(Model.Address) ? "غير محدد" : Model.Address)</div>
+                    </div>
+                </div>
+
+                <!-- Actions and Stats -->
+                <div class="mt-4 d-flex flex-wrap align-items-center gap-2">
+                    @if (User.IsInRole(SD.Role_Admin))
+                    {
+                        <a class="btn btn-sm btn-outline-secondary px-3"
+                           asp-area="Admin" asp-controller="Appointment" asp-action="DoctorAppointments"
+                           asp-route-doctorId="@Model.Id">
+                            <i class="fa-solid fa-calendar-days me-1"></i> عرض المواعيد
+                        </a>
+                    }
+                    else if (User.IsInRole(SD.Role_Doctor))
+                    {
+                        <a class="btn btn-sm btn-outline-secondary px-3"
+                           asp-area="DoctorArea" asp-controller="Appointment" asp-action="DoctorAppointments">
+                            <i class="fa-solid fa-calendar-days me-1"></i> عرض المواعيد
+                        </a>
+                    }
+
+                    @if (User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Doctor))
+                    {
+                        <div class="ms-auto d-flex gap-3 align-items-center bg-white border rounded-pill px-3 py-2 shadow-sm">
+                            <div class="text-center">
+                                <div class="small text-muted">المواعيد</div>
+                                <div id="cardAppointmentsCount" class="fw-semibold text-dark">@Model.AppointmentsCount</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="small text-muted">قادمة</div>
+                                <div id="cardUpcomingCount" class="fw-semibold text-dark">@Model.UpcomingAppointmentsCount</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="small text-muted">مكتملة</div>
+                                <div id="cardCompletedCount" class="fw-semibold text-dark">@Model.CompletedAppointmentsCount</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- About Section -->
+                <div class="mt-4">
+                    <h6 class="small text-muted mb-1 fw-semibold">
+                        <i class="fa-solid fa-user-pen me-1 text-primary"></i> عن الدكتور
+                    </h6>
+                    <p class="mb-0 text-muted doctor-card-about">
+                        @(!string.IsNullOrEmpty(Model.About) ? Model.About : "لا توجد معلومات متاحة.")
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

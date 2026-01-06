@@ -1,0 +1,217 @@
+﻿
+:root {
+    --primary: #1a73e8;
+    --secondary: #34a853;
+    --accent: #4285f4;
+    --light-bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-dark: #202124;
+    --text-light: #5f6368;
+    --border-color: #dadce0;
+    --success: #34a853;
+    --warning: #fbbc05;
+    --danger: #ea4335;
+}
+.prescription-container {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+.prescription-header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 30px 40px;
+    position: relative;
+}
+
+.prescription-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.prescription-id {
+    font-size: 16px;
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 8px;
+}
+
+.prescription .action-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.prescription .action-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.prescription .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 25px 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+    display:inline-block;
+}
+
+.prescription .detail-card {
+    background: var(--light-bg);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--primary);
+    height: 100%;
+}
+
+.prescription .detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.detail-title {
+    font-size: 16px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.prescription .detail-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    padding-right: 28px;
+}
+
+.prescription .date-card {
+    background: var(--light-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border-top: 4px solid var(--secondary);
+    height: 100%;
+}
+
+.prescription .date-card.warning {
+    border-top: 4px solid var(--warning);
+}
+
+.prescription .instructions-card {
+    background: #e8f0fe;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    border-left: 4px solid var(--accent);
+}
+
+.prescription .instructions-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.prescription .instructions-content {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    padding: 0 10px;
+}
+
+.prescription .prescription-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: var(--light-bg);
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.prescription .footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.prescription .footer-title {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.prescription .footer-value {
+    font-weight: 500;
+}
+
+.prescription .signature-box {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.prescription .signature {
+    font-size: 19px;
+    color: var(--primary);
+    margin-top: 10px;
+}
+
+.prescription .print-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px auto 0;
+    transition: all 0.3s ease;
+}
+
+    .prescription .print-btn:hover {
+        background: #0d62d0;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+    }
+
+@media (max-width: 768px) {
+    .prescription-header {
+        padding: 20px;
+    }
+
+    .prescription-title {
+        font-size: 24px;
+    }
+
+    .prescription-body {
+        padding: 10px !important;
+    }
+
+    .prescription-footer {
+        flex-direction: column;
+        padding: 20px;
+    }
+}

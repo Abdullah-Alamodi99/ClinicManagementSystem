@@ -1,0 +1,79 @@
+﻿@using ClinicManagement.Utility.Helpers
+@using ClinicManagement.Utility.StaticData
+@inject INotificationService NotificationService
+
+@{
+    var personIdClaim = User?.FindFirst("PersonId")?.Value ?? User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    int? personId = null;
+    if (!string.IsNullOrWhiteSpace(personIdClaim) && int.TryParse(personIdClaim, out var parsedId))
+    {
+        personId = parsedId;
+    }
+    string area = RoleHelpers.GetAreaByRole(RoleHelpers.GetCurrentUserRole(User!));
+    var notifications = new List<Notification>();
+    bool isAdmin = User?.IsInRole(SD.Role_Admin) ?? false;
+    // fetch notifications for current user
+    notifications = await NotificationService.GetForUserAsync(personId, isAdmin, take:5);
+
+    var unreadCount = await NotificationService.GetUnreadCountAsync(personId, isAdmin);
+}
+
+<div class="nav-item dropdown notification-dropdown">
+    <a class="nav-link text-muted position-relative" href="#" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="fa-solid fa-bell" style="font-size:1.25rem;"></i>
+        @if (unreadCount > 0)
+        {
+            <span class="badge bg-danger rounded-pill position-absolute" style="top:0; right:0; transform: translate(40%, -40%); font-size:0.65rem;">
+                @unreadCount
+            </span>
+        }
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="notificationsDropdown" style="width:320px;">
+        <li class="dropdown-header d-flex justify-content-between align-items-center">
+            <span>الإشعارات</span>
+            <a class="small" asp-controller="Notification" asp-action="Index">عرض الكل</a>
+        </li>
+
+        <li><hr class="dropdown-divider" /></li>
+
+        @if (!notifications.Any())
+        {
+            <li class="px-3 py-2 text-muted small">لا توجد إشعارات</li>
+        }
+        else
+        {
+            foreach (var notification in notifications)
+            {
+                <li>
+                    <a href="@(string.IsNullOrWhiteSpace(notification.Url) ? "#" : notification.Url)"
+                       class="dropdown-item d-flex align-items-start notification-link"
+                       data-id="@notification.Id" 
+                       data-url="@(string.IsNullOrWhiteSpace(notification.Url) ? "#" : notification.Url)"
+                       data-area="@area">
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <strong class="me-2 text-wrap" style="font-size:0.95rem;">@notification.Title</strong>
+                                <small class="text-muted">@notification.CreatedAt.ToRelativeTime()</small>
+                            </div>
+                            <div class="small text-wrap text-muted">@notification.Body</div>
+                        </div>
+                        @if (!notification.IsRead)
+                        {
+                            <span class="badge bg-primary ms-2 align-self-start">جديد</span>
+                        }
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+            }
+        }
+
+        <li class="text-center">
+            <a class="dropdown-item small text-muted" asp-controller="Notification" asp-action="Index">فتح صفحة الإشعارات</a>
+        </li>
+    </ul>
+</div>
+
+
+
+

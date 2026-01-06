@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["ActivePage"] = AdminNavPages.Contacts;
+}
+<div class="table-responsive bg-white rounded p-3 shadow">
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <h5 class="h3 mb-0 text-gray-700">قائمة التواصل</h5>
+    </div>
+    <table id="tblData" class="table table-striped table-borderless nowrap w-100 pt-1">
+        <thead class="table-primary">
+            <tr>
+                <th></th>
+                <th></th>
+                <th>الاسم</th>
+                <th>البريد الالكتروني</th>
+                <th>الموضوع</th>
+                <th>تاريخ التواصل</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/shared/date-utils.js"></script>
+    <script src="/js/contact.js"></script>
+}

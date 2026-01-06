@@ -1,0 +1,332 @@
+﻿@model PatientDashboardVM
+@{
+    var culture = new System.Globalization.CultureInfo("ar-SA");
+    culture.DateTimeFormat.Calendar = new GregorianCalendar();
+}
+<section class="welcome-banner mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="welcome-title mb-3">مرحباً، @Model.Name</h1>
+            <p class="welcome-subtitle">نتمنى لك دوام الصحة والعافية. هنا يمكنك متابعة مواعيدك وسجلك الطبي.</p>
+        </div>
+        <div class="col-md-4 mt-3 mt-md-0 text-md-end">
+            <a asp-area="PatientArea" asp-controller="Appointment" asp-action="Book"
+            class="btn btn-light text-white">
+                <i class="fas fa-calendar-plus me-2"></i>
+                حجز موعد جديد
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-cards">
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="stats-icon bg-primary">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stats-info">
+                                <h5 class="stats-title">المواعيد القادمة</h5>
+                                <h2 class="stats-number">@Model.UpcomingAppointmentsCount</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="stats-icon bg-success">
+                                <i class="fas fa-prescription"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stats-info">
+                                <h5 class="stats-title">الوصفات الطبية</h5>
+                                <h2 class="stats-number">@Model.PrescriptionsCount</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="stats-icon bg-info">
+                                <i class="fas fa-notes-medical"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stats-info">
+                                <h5 class="stats-title">السجلات الطبية</h5>
+                                <h2 class="stats-number">@Model.MedicalRecordsCount</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stats-card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="stats-icon bg-success">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="stats-info">
+                                <h5 class="stats-title">المواعيد المكتملة</h5>
+                                <h2 class="stats-number">@Model.CompletedAppointmentsCount</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="medical-tables">
+    <div class="row mb-4">
+        <!-- Upcoming Appointments -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="card shadow-sm h-100" style="box-shadow: rgba(58, 59, 69, 0.15) 0px 0.125rem 0.25rem;">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-calendar-check text-primary me-2"></i>
+                        المواعيد القادمة
+                    </h5>
+                    <a asp-area="PatientArea" asp-controller="Appointment" asp-action="Index" class="btn btn-sm btn-outline-primary">عرض الكل</a>
+                </div>
+                <div class="card-body p-0">
+                    @if(Model.LastAppointments != null && Model.LastAppointments.Any())
+                    {
+                        @foreach (var appointment in Model.LastAppointments)
+                        {
+                            string badgeClass = "";
+                            string disabled = appointment.Status == (byte)Appointment.eAppointmentStatus.Cancelled ? "disabled"
+                            : appointment.Status == (byte)Appointment.eAppointmentStatus.Completed ? "disabled" : string.Empty;
+                            switch ((Appointment.eAppointmentStatus)appointment.Status)
+                            {
+                                case Appointment.eAppointmentStatus.Completed:
+                                    badgeClass = "badge bg-success";
+                                    break;
+                                case Appointment.eAppointmentStatus.Confirmed:
+                                    badgeClass = "badge bg-primary";
+                                    break;
+                                case Appointment.eAppointmentStatus.Cancelled:
+                                    badgeClass = "badge bg-danger";
+                                    break;
+
+                                case Appointment.eAppointmentStatus.CheckedIn:
+                                    badgeClass = "badge bg-warning";
+                                    break;
+                                default:
+                                    badgeClass = "badge bg-light";
+                                    break;
+                            }
+
+                            <div class="appointment-item">
+                                <div class="appointment-date">
+                                    <div class="date-box">
+                                        <span class="month">@appointment.DateTime.ToString("MMMM", culture)</span>
+                                        <span class="day">@appointment.DateTime.Day</span>
+                                        <span class="year">@appointment.DateTime.Year</span>
+                                    </div>
+                                    <div class="time">@appointment.DateTime.ToString("hh:mm tt", new CultureInfo("ar-SA"))</div>
+                                </div>
+                                <div class="appointment-details">
+                                    <h5 class="doctor-name">د. @appointment.DoctorName</h5>
+                                    <p class="speciality">@appointment.DoctorSpecialization</p>
+                                    <div class="appointment-type">
+                                        <span class="@badgeClass">@(((Appointment.eAppointmentStatus)appointment.Status).GetStatusName())</span>
+                                    </div>
+                                </div>
+                                <div class="appointment-actions">
+                                    <a asp-controller="Appointment" asp-action="Reschedule" asp-route-id="@appointment.Id" 
+                                    class="btn btn-sm btn-outline-primary mb-2 @disabled" style="">
+                                        <i class="fas fa-edit"></i>
+                                        تعديل
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger @disabled"
+                                            onclick="window.appointmentActions.Cancel('/SharedAppointment/Cancel/@appointment.Id', false)">
+                                        <i class="fas fa-times"></i>
+                                        إلغاء
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="appointment-item text-center text-secondary d-block">لا توجد أي مواعيد</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Medical Prescriptions -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100" style="box-shadow: rgba(58, 59, 69, 0.15) 0px 0.125rem 0.25rem;">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-prescription text-success me-2"></i>
+                        الوصفات الطبية الحالية
+                    </h5>
+                    <a asp-controller="Prescription" asp-action="Index" 
+                    class="btn btn-sm btn-outline-success" style="">عرض الكل</a>
+                </div>
+                <div class="card-body p-0">
+                    @if(Model.Prescriptions != null &&  Model.Prescriptions.Any())
+                    {
+                        @foreach (var prescription in Model.Prescriptions)
+                        {
+                            <div class="prescription-item">
+                                <div class="prescription-icon">
+                                    <i class="fas fa-pills"></i>
+                                </div>
+                                <div class="prescription-details">
+                                    <h5 class="medicine-name">@prescription.MedicationName</h5>
+                                    <p class="dosage">@prescription.Dosage - @prescription.Frequency</p>
+                                    <div class="prescription-meta">
+                                        <span class="doctor">د. @prescription.DoctorName</span>
+                                        <span class="date">@prescription.PrescripedStartDate.ToString("dd MMMM yyyy", new CultureInfo("ar"))</span>
+                                        <span class="duration">لمدة @(prescription.PrescripedEndDate.Day - prescription.PrescripedStartDate.Day) أيام</span>
+                                    </div>
+                                </div>
+                                <div class="prescription-actions">
+                                    <a class="btn btn-primary" asp-action="ExportPdf" asp-controller="Prescription" asp-route-Id="@prescription.Id">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                        تصدير
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="prescription-item text-center text-secondary d-block">لا توجد أي وصفات طبية</span>
+                        
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 mb-4">
+            <div class="card shadow-sm h-100" style="box-shadow: rgba(58, 59, 69, 0.15) 0px 0.125rem 0.25rem;">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-notes-medical text-info me-2"></i>
+                        السجل الطبي
+                    </h5>
+                    <a asp-controller="MedicalRecord" asp-action="Index" class="btn btn-sm btn-outline-info">عرض الكل</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover text-nowrap">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>تاريخ الزيارة</th>
+                                    <th>الطبيب</th>
+                                    <th>التشخيص</th>
+                                    <th>الملاحظات</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if(Model.MedicalRecords != null && Model.MedicalRecords.Any())
+                                {
+                                    @foreach (var MedicalRecord in Model.MedicalRecords)
+                                    {
+                                        <tr>
+                                            <td>@MedicalRecord.VisitDateTime.ToString("dd MMMM yyyy", culture)</td>
+                                            <td>د. @MedicalRecord.DoctorName</td>
+                                            <td>@MedicalRecord.Diagnosis</td>
+                                            <td>@MedicalRecord.AdditionalNotes</td>
+                                            <td>
+                                                <a asp-controller="MedicalRecord" asp-action="Details" asp-route-id="@MedicalRecord.Id"
+                                                    class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr><td colspan="5" class="text-center text-secondary fw-bold">لا توجد سجلات طبية</td></tr>
+                                }
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="health-tips" class="health-tips">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm" style="box-shadow: rgba(58, 59, 69, 0.15) 0px 0.125rem 0.25rem;">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                        نصائح صحية
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="health-tip">
+                                <div class="health-tip-icon">
+                                    <i class="fas fa-walking"></i>
+                                </div>
+                                <h5>المشي يومياً</h5>
+                                <p>المشي لمدة 30 دقيقة يومياً يساعد على تحسين الدورة الدموية وتقوية عضلات القلب.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="health-tip">
+                                <div class="health-tip-icon">
+                                    <i class="fas fa-apple-alt"></i>
+                                </div>
+                                <h5>تناول الفواكه والخضروات</h5>
+                                <p>تناول 5 حصص من الفواكه والخضروات يومياً يمد الجسم بالفيتامينات والمعادن الضرورية.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="health-tip">
+                                <div class="health-tip-icon">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                                <h5>النوم الكافي</h5>
+                                <p>الحصول على 7-8 ساعات من النوم يومياً يساعد على تجديد طاقة الجسم وتقوية جهاز المناعة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts{
+    <script src="/js/shared/appointment-actions.js"></script>
+    <script src="/js/cancel-appointment.js"></script>
+}

@@ -1,0 +1,68 @@
+﻿@page
+@using ClinicManagement.Utility.StaticData
+@model IndexModel
+@{
+    ViewData["Title"] = "الملف الشخصي";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<h4>@ViewData["Title"]</h4>
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<div class="row">
+    @if (!string.IsNullOrEmpty(Model.UnsupportedRoleMessage))
+    {
+        <div class="col-md-6">
+            <div class="alert alert-warning text-center mt-4">
+                <h5 class="text-danger">@Model.UnsupportedRoleMessage</h5>
+            </div>
+        </div> 
+    }
+    else
+    {
+        if (Model.Role == SD.Role_Admin)
+        {
+            <div class="col-md-6">
+                <form id="profile-form" method="post">
+                    <input asp-for="SelectedUserId" hidden/>
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="Username" class="form-control" placeholder="رجاء أختر أسم المستخدم" disabled />
+                        <label asp-for="Username" class="form-label">أسم المستخدم</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.PhoneNumber" class="form-control" placeholder="رجاء أختر رقم هاتفك" />
+                        <label asp-for="Input.PhoneNumber" class="form-label">رقم الجوال</label>
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                    </div>
+                    <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">حفظ</button>
+                </form>
+            </div>
+            
+        }
+        else if (Model.Role == SD.Role_Doctor)
+        {
+            <div class="col-md-12">
+                <partial name="_DoctorCard" model="Model.doctor" />
+            </div>
+            
+        }
+        else if (Model.Role == SD.Role_Patient)
+        {
+            <div class="col-md-12">
+                <partial name="_PatientCard" model="Model.patient" />
+            </div>
+            
+        }
+        else if (Model.Role == SD.Role_Nurse)
+        {
+            <div class="col-md-12">
+                <partial name="_NurseCard" model="Model.nurse" />
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,171 @@
+﻿
+@model MedicalRecordCardDto
+
+@{
+    // Safe age calculation
+    var patientAge = Model.PatientDateOfBirth.HasValue
+        ? DateTime.Today.Year - Model.PatientDateOfBirth.Value.Year
+        : 0;
+
+    var ageAsString = patientAge > 0
+        ? $"{patientAge} سنة"
+        : "العمر غير معروف";
+
+    string genderDisplay = Model.PatientGender switch
+    {
+        'm' or 'M' => "ذكر",
+        'f' or 'F' => "أنثى",
+        _ => "غير محدد"
+    };
+
+    var imageUrl = !string.IsNullOrWhiteSpace(Model.PatientImageUrl)
+        ? $"/images/patients/{Model.PatientImageUrl}"
+        : Model.PatientGender == 'm' ? "/images/person-placeholder/Male.webp" 
+        : "/images/person-placeholder/FeMale.webp";
+
+    var area = ViewContext.RouteData.Values["area"]?.ToString() ?? string.Empty;
+}
+
+<div class="container-fluid">
+    <div class="medical-card fade-in">
+
+        <div class="card-header">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+
+                <!-- Patient Info -->
+                <div class="d-flex align-items-center gap-3 patient-info">
+
+                    <!-- Avatar -->
+                    <div class="patient-avatar flex-shrink-0">
+                        <img src="@imageUrl"
+                             class="rounded-circle img-fluid"
+                             alt="صورة المريض" />
+                    </div>
+
+                    <!-- Details -->
+                    <div class="patient-details">
+                        <h5 class="mb-1">
+                            @(Model.PatientName ?? "الاسم غير معروف")
+                        </h5>
+
+                        <div class="d-flex flex-wrap gap-3 small patient-meta">
+                            <span>
+                                <i class="fas fa-id-card me-1"></i>
+                                @(Model.PatientId != 0 ? Model.PatientId : "غير محدد")
+                            </span>
+
+                            <span>
+                                <i class="fas fa-birthday-cake me-1"></i>
+                                @ageAsString
+                            </span>
+
+                            <span>
+                                <i class="fas fa-venus-mars me-1"></i>
+                                @genderDisplay
+                            </span>
+                        </div>
+
+                        @if (Model.IsDeleted)
+                        {
+                            <span class="badge bg-danger mt-2">تم حذفه</span>
+                        }
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="w-100 w-md-auto text-start text-md-end">
+                    @if (User.IsInRole(SD.Role_Doctor) || User.IsInRole(SD.Role_Admin))
+                    {
+                        <a asp-area="@area"
+                           asp-controller="MedicalRecord"
+                           asp-action="PatientMedicalRecords"
+                           asp-route-patientId="@Model.PatientId"
+                           class="btn btn-outline-light w-100 w-md-auto">
+                            <i class="fa-solid fa-file-medical me-2"></i>
+                            سجلات المريض
+                        </a>
+                    }
+                    else if (User.IsInRole(SD.Role_Patient))
+                    {
+                        <a asp-area="@area"
+                           asp-controller="MedicalRecord"
+                           asp-action="Index"
+                           class="btn btn-outline-light w-100 w-md-auto">
+                            <i class="fa-solid fa-file-medical me-2"></i>
+                            سجلاتك الطبية
+                        </a>
+                    }
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="card-body">
+            <div class="info-grid">
+                <div class="info-section collapsible" data-section="visit">
+                    <div class="section-title">
+                        <div class="section-title-content">
+                            <i class="fas fa-calendar-alt"></i>
+                            معلومات الزيارة
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="info-item">
+                            <span class="info-label">تاريخ الزيارة</span>
+                            <span class="info-value">@Model.VisitDateTime.ToString("yyyy-MM-dd")</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">الطبيب المعالج</span>
+                            <span class="info-value">د. @(Model.DoctorName ?? "غير محدد")</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">القسم</span>
+                            <span class="info-value">@(Model.Specailization ?? "غير محدد")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section collapsible" data-section="diagnosis">
+                    <div class="section-title">
+                        <div class="section-title-content">
+                            <i class="fas fa-stethoscope"></i>
+                            التشخيص والأعراض
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="info-item">
+                            <span class="info-label">الأعراض</span>
+                            <span class="info-value">@(Model.Diagnosis ?? "لا توجد بيانات")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes-section">
+                <div class="section-title">
+                    <div class="section-title-content">
+                        <i class="fas fa-sticky-note"></i>
+                        ملاحظات وتوصيات
+                    </div>
+                </div>
+                <div class="notes-text">
+                    @(string.IsNullOrWhiteSpace(Model.AdditionalNotes) ? "لا توجد ملاحظات" : Model.AdditionalNotes)
+                </div>
+            </div>
+        </div>
+
+        @if (User.IsInRole(SD.Role_Doctor))
+        {
+            <div class="card-actions">
+                <a asp-area="DoctorArea" asp-controller="MedicalRecord" asp-action="AddEdit" asp-route-Id="@Model.Id"
+                   class="action-btn btn-primary" data-action="edit">
+                    <span><i class="fas fa-edit"></i> تحرير السجل</span>
+                </a>
+            </div>
+        }
+    </div>
+    <div class="fade-in pt-4">
+        <partial name="_VitalSignDetailsPartial" model="@Model.VitalSign" />
+    </div>
+</div>

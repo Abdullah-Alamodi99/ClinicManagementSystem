@@ -1,0 +1,141 @@
+@model AppointmentDetailsDto
+@{
+    ViewData["Title"] = " ›«’Ì· «·„Ê⁄œ";
+}
+
+<div class="p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>@ViewData["Title"]</h2>
+        <a asp-area="NurseArea" asp-controller="Appointment" asp-action="Index" class="btn btn-outline-secondary">—ÃÊ⁄</a>
+    </div>
+
+    @if (Model == null)
+    {
+        <div class="alert alert-warning">·« ÌÊÃœ „Ê⁄œ ·⁄—÷Â.</div>
+    }
+    else
+    {
+        <div class="row g-3">
+            <div class="col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3">
+                                <div class="border rounded-circle p-2 circle-img-container-80 bg-white shadow-sm">
+                                    <img src="@(
+                                         Model.Patient?.ImageUrl
+                                         ??
+                                         (Model.Patient?.Gender == 'm'
+                                             ? "/images/person-placeholder/Male.webp"
+                                             : "/images/person-placeholder/FeMale.webp")
+)"
+                                     alt="avatar"
+                                     class="circle-img" />
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="mb-1">@(Model.Patient?.Name ?? "-")</h4>
+                                <small class="text-muted">@(Model.Patient?.Id)</small>
+                            </div>
+                            <div class="ms-auto text-end">
+                                <span class="fs-6 d-block">@Model.DateTime.ToString("yyyy/MM/dd")</span>
+                                <small class="text-muted">@Model.DateTime.ToString("HH:mm tt", new CultureInfo("ar"))</small>
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <strong> «—ÌŒ «·„Ì·«œ</strong>
+                                    <div>@(Model.Patient?.DateOfBirth.HasValue == true ? Model.Patient.DateOfBirth.Value.ToString("yyyy-MM-dd") : "-")</div>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>«·Â« ›</strong>
+                                    <div>@(!string.IsNullOrEmpty(Model.Patient?.PhoneNumber) ? Model.Patient?.PhoneNumber : "-")</div>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>«·»—Ìœ «·≈·ﬂ —Ê‰Ì</strong>
+                                    <div>@(!string.IsNullOrEmpty(Model.Patient?.Email) ? Model.Patient?.Email : "-")</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <strong>Õ«·… «·„Ê⁄œ</strong>
+                                    <div>
+                                        <span class="badge @(Model.Status == (byte)ClinicManagement.Models.Appointment.eAppointmentStatus.Completed ? "bg-success" : Model.Status == (byte)ClinicManagement.Models.Appointment.eAppointmentStatus.Cancelled ? "bg-danger" : Model.Status == (byte)ClinicManagement.Models.Appointment.eAppointmentStatus.CheckedIn ? "bg-warning text-dark" : "bg-primary")">
+                                            @(((ClinicManagement.Models.Appointment.eAppointmentStatus)Model.Status).GetStatusName())
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>—ﬁ„ «·„Ê⁄œ</strong>
+                                    <div>@Model.Id</div>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>«·⁄‰Ê«‰</strong>
+                                    <div>@(!string.IsNullOrWhiteSpace(Model.Patient?.Address) ? Model.Patient?.Address : "-")</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <h6 class="mb-2">”Ã· «·„—Ì÷</h6>
+                        <div class="small text-muted mb-3">@(!string.IsNullOrWhiteSpace(Model.Patient?.MedicalHistory) ? Model.Patient.MedicalHistory : "·«  ÊÃœ „⁄·Ê„«  ÿ»Ì… „”Ã·….")</div>
+
+                        <div class="d-flex gap-2">
+                            <a asp-area="NurseArea" asp-controller="VitalSign" asp-action="AddEdit" asp-route-medicalRecordId="@Model.MedicalRecordId" asp-route-appointmentId="@Model.Id" class="btn btn-primary">≈÷«›… /  ⁄œÌ· «·ﬁÌ«” «·ÕÌÊÌ</a>
+                            <a asp-area="NurseArea" asp-controller="Appointment" asp-action="Index" class="btn btn-secondary">—ÃÊ⁄</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="mb-3">«·ÿ»Ì» «·„‘—›</h5>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3">
+                                <div class="border rounded-circle p-2 circle-img-container-80 bg-white shadow-sm">
+                                    <img src="@(
+                                     Model.Doctor?.ImageUrl
+                                     ??
+                                     (Model.Doctor?.Gender == 'm'
+                                         ? "/images/person-placeholder/Male.webp"
+                                         : "/images/person-placeholder/FeMale.webp"))"
+                                 alt="avatar"
+                                 class="circle-img"/>
+                                </div>
+                                
+                        </div>
+                            <div>
+                                <div class="fw-bold">@(Model.Doctor?.Name ?? "-")</div>
+                                <div class="text-muted">@(Model.Doctor?.Specialization ?? "-")</div>
+                                <div class="text-muted">«·ﬁ”„: @(Model.Doctor != null ? Model.Doctor.DepartmentName : "-")</div>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <h6>„⁄·Ê„«  ≈÷«›Ì…</h6>
+                        <ul class="list-unstyled small mb-3">
+                            <li><strong>⁄œœ «·„Ê«⁄Ìœ ··ÿ»Ì»:</strong> @(Model.Doctor?.AppointmentsCount.ToString() ?? "-")</li>
+                            <li><strong>„Ê«⁄Ìœ ﬁ«œ„…:</strong> @(Model.Doctor?.UpcomingAppointmentsCount.ToString() ?? "-")</li>
+                            <li><strong>„Ê«⁄Ìœ „ﬂ „·…:</strong> @(Model.Doctor?.CompletedAppointmentsCount.ToString() ?? "-")</li>
+                        </ul>
+
+                        <hr />
+
+                        <h6>„⁄·Ê„«  «· œﬁÌﬁ</h6>
+                        @if (User.IsInRole(SD.Role_Admin))
+                        {
+                            <div class="small text-muted mb-1"> „ «·≈‰‘«¡ »Ê«”ÿ…: @(Model.CreatedByUserId ?? "-")</div>
+                        }
+                        <div class="small text-muted"> «—ÌŒ «·≈‰‘«¡: @Model.CreatedAt.ToString("dd/MM/yyyy hh:mm tt", new CultureInfo("ar"))</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

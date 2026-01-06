@@ -1,0 +1,160 @@
+﻿@model NurseDashboardVM
+@{
+    ViewData["Title"] = "لوحة الممرض/ة";
+    ViewData["ActivePage"] = NurseNavPages.Dashboard;
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0">لوحة التحكم</h1>
+        <small class="text-muted">مرحبًا بعودتك — لمحة سريعة</small>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stats-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stats-icon bg-primary me-3">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div>
+                        <div class="stats-title">مواعيد اليوم</div>
+                        <div class="stats-number" id="todayAppointmentsCount">@Model.TodaysAppointmentsCount</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stats-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stats-icon bg-info me-3">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <div>
+                        <div class="stats-title">المرضى المسجلون</div>
+                        <div class="stats-number" id="checkedInCount">@Model.PatientsCount</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stats-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stats-icon bg-warning me-3">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div>
+                        <div class="stats-title">الدكاترة</div>
+                        <div class="stats-number" id="openTasks">@Model.DoctorsCount</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card stats-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="stats-icon bg-success me-3">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <div>
+                        <div class="stats-title">القياسات</div>
+                        <div class="stats-number" id="pendingVitals">@Model.MeasurementsCount</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="card mb-4 p-3">
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary" asp-area="NurseArea" asp-controller="Patient" asp-action="Index"><i class="fas fa-users me-2"></i>المرضى</a>
+            <a class="btn btn-outline-success" asp-area="NurseArea" asp-controller="VitalSign" asp-action="Index"><i class="fas fa-heartbeat me-2"></i>القياسات الحيوية</a>
+            <a class="btn btn-outline-secondary" asp-area="NurseArea" asp-controller="Home" asp-action="Index" id="refreshDashboard"><i class="fas fa-sync-alt me-2"></i>تحديث</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">أحدث المواعيد</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0" id="appointmentsTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>الوقت</th>
+                                    <th>المريض</th>
+                                    <th>الطبيب</th>
+                                    <th>الحالة</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!Model.RecentAppointments.Any())
+                                {
+                                    <tr><td colspan="4" class="text-center">لا يوجد مواعيد</td></tr>
+                                }
+                                else
+                                {
+                                    @foreach (var appointment in Model.RecentAppointments.OrderBy(a => a.DateTime))
+                                    {
+                                        <tr>
+                                            <td>@appointment.DateTime.ToString("hh:mm tt",new CultureInfo("ar"))</td>
+                                            <td>@appointment.PatientName</td>
+                                            <td>@appointment.DoctorName</td>
+                                            <td>
+                                                @if (appointment.Status == (byte)Appointment.eAppointmentStatus.Confirmed)
+                                                {
+                                                    <span class="badge bg-secondary">مؤكد</span>
+                                                }
+                                                else if (appointment.Status == (byte)Appointment.eAppointmentStatus.Cancelled)
+                                                {
+                                                    <span class="badge bg-danger">ملغي</span>
+                                                }
+                                                else if (appointment.Status == (byte)Appointment.eAppointmentStatus.Completed)
+                                                {
+                                                    <span class="badge bg-success">مؤكد</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">غير معروف</span>
+                                                }
+                                            </td>
+                                            <td><a class="btn btn-sm btn-outline-primary" asp-area="NurseArea" asp-controller="Appointment" asp-action="Details" asp-route-id="@appointment.Id">فتح</a></td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card p-3">
+                <h5 class="card-title">أحدث المرضى</h5>
+                <ul class="list-group list-group-flush" id="recentPatients">
+                    @if(!Model.RecentPatients.Any())
+                    {
+                        <li class="list-group text-center">لا يوجد مرضى</li>
+                    }
+                    else
+                    {
+                        @foreach (var patient in Model.RecentPatients.OrderBy(p => p.CreatedAt))
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">@patient.Name <span class="text-muted">@patient.CreatedAt.ToString("hh:hh tt", new CultureInfo("ar"))</span></li>
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

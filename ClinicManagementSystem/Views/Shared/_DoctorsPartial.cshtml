@@ -1,0 +1,46 @@
+﻿@using ClinicManagement.Utility.StaticData
+@model DataTableVM
+@{
+    if(User.IsInRole(SD.Role_Admin))
+        ViewData["ActivePage"] = AdminNavPages.Doctors;
+    else if(User.IsInRole(SD.Role_Nurse))
+        ViewData["ActivePage"] = NurseNavPages.Doctors;
+
+
+    var roleConfigs = new Dictionary<string, object>
+    {
+        {SD.Role_Admin, new{ showNationalNo = true,showDateOfBirth=true,showPhoneNo=true,showAccountStatus=true,  actions = new[]{"view", "view apppointments", "edit","toggle active" } } },
+        {SD.Role_Nurse, new{ showNationalNo = false,showDateOfBirth=false,showPhoneNo=false,showAccountStatus=false, actions = new[]{"view", "view apppointments" } } },
+    };
+}
+
+<div id="user-info"
+     data-role="@Model.Role"
+     data-area="@Model.Area"
+     data-url="@Model.ApiUrl"
+     data-role-config='@Html.Raw(JsonSerializer.Serialize(roleConfigs))'
+     hidden>
+</div>
+
+<div class="bg-white rounded p-3 shadow">
+    <div class="d-flex align-items-center justify-content-between mb-5">
+        <h5 class="h3 mb-0 text-gray-700">قائمة الدكاترة</h5>
+        @if (User.IsInRole(SD.Role_Admin))
+        {
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary">
+                <i class="fa-solid fa-user-doctor me-1"></i> أضافة دكتور
+            </a>
+        }
+    </div>
+
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1 w-100">
+        <thead class="table-primary">
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/shared/date-utils.js"></script>
+    <script src="/js/doctor.js"></script>
+}

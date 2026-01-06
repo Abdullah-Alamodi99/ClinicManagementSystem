@@ -1,0 +1,116 @@
+﻿
+@model RescheduleAppointmentVM
+@{
+    string disabled = !Model.isReschedulingAllowed ? "disabled" : string.Empty;
+    string currentUserRole = User.IsInRole(SD.Role_Admin) ? SD.Role_Admin :
+                             User.IsInRole(SD.Role_Doctor) ? SD.Role_Doctor : SD.Role_Patient;
+}
+<div class="container">
+    <div class="card px-3 py-4 shadow mb-3">
+        <div class="row gap-2">
+            <div class="col-12 col-md-4 d-flex flex-column">
+                <div id="selectedDoctorCard" class="card doctor-card border-1 rounded col-12 col-md-4 p-0 w-100">
+                    <div class="card-header py-3 px-4 bg-white">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start mb-3">
+                                <div class="doctor-avatar d-flex justify-content-center align-items-center">
+                                    @if (!string.IsNullOrEmpty(Model.Appointment.Doctor.ImageUrl))
+                                    {
+                                        <img src="~/images/doctors/@Model.Appointment.Doctor.ImageUrl" class="doctor-img" alt="صورة الطبيب" />
+                                    }
+                                    else
+                                    {
+                                        <img src="/images/person-placeholder/@(Model.Appointment.Doctor.Gender == 'm' ? "Male.webp" : "FeMale.webp")"
+                                             id="genderImg" class="img-fluid doctor-img" alt="doctor-img" />
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-8 text-center text-md-start">
+                                <h5 id="selectedDoctorName" class="doctor-name fw-semibold">@Model.Appointment.Doctor.Name</h5>
+                                <span id="selectedDoctorSpecialization" class="specialty my-3 text-primary fw-semibold"><i class="fas fa-stethoscope"></i> @Model.Appointment.Doctor.Specialization</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="doctor-details">
+                            <div class="detail-item mb-2">
+                                <i class="fas fa-briefcase text-primary me-2"></i>
+                                <span id="experience" class="experience">@Model.Appointment.Doctor.Experience سنوات خبرة</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <span id="address" class="address">@Model.Appointment.Doctor.Address</span>
+                            </div>
+                        </div>
+                        <div id="doctor-about" class="doctor-about py-2">
+                            @Model.Appointment.Doctor.About
+                        </div>
+                    </div>
+                </div>
+                <!--Only admins users can change the doctor-->
+                @if(currentUserRole == SD.Role_Admin)
+                {
+                    <a asp-action="ChangeDoctor" asp-route-AppointmentId="@Model.Appointment.Id"
+                       class="btn btn-primary mt-2 @disabled">أختيار دكتور اخر</a>
+                }
+            </div>
+
+            <form method="post" class="col-12 col-md-4" id="rescheduleForm">
+                <input asp-for="@Model.Appointment.Id" hidden />
+                <input asp-for="@Model.Appointment.PatientId" hidden />
+                <input asp-for="@Model.Appointment.Status" hidden />
+                <input asp-for="@Model.Appointment.DoctorId" id="doctorId" hidden />
+
+                <div class="mb-3">
+                    <label class="mb-2">تاريخ الموعد:</label>
+                    <input type="text" id="appointmentDate" class="form-control" value="@Model.Appointment.DateTime.ToString("yyyy-MM-dd hh:mm tt", new CultureInfo("ar"))" readonly @disabled />
+                </div>
+
+                <div id="timeSlotsContainer" class="d-none">
+                    <label>الوقت المتاح:</label>
+                    <div id="timeSlots" class="d-flex flex-wrap"></div>
+                </div>
+
+                <input asp-for="@Model.Appointment.DateTime" type="datetime" id="appointmentDateTime" hidden />
+
+                <div id="reschuleReason" class="mb-3">
+                    <label class="mb-2">سبب/ملاحظة (اختياري):</label>
+                    <textarea asp-for="Reason" class="form-control" rows="3" placeholder="أدخل سبب التعديل أو ملاحظة" @@(disabled)></textarea>
+                    <span asp-validation-for="Reason" class="text-danger"></span>
+                </div>
+
+                <input id="user-role" data-role="@currentUserRole" hidden />
+
+                <div class="w-100 text-center">
+                    <button id="bookAppointment" type="submit" class="btn btn-primary @disabled mt-3 d-none"><i class="fas fa-save"></i> حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="/js/shared/appointment-utils.js"></script>
+    <script>
+        $(document).ready(function () {
+            var doctorId = $("#doctorId").val();
+            AppointmentUtils.loadAvailability(doctorId, true);
+
+            // Client-side validation: require Reason when current user is Admin
+            $('#rescheduleForm').on('submit', function (e) {
+                var role = $('#user-role').data('role');
+                var reason = $('textarea[name="Reason"]').val();
+                if (role === 'Admin' && (!reason || reason.trim().length ===0)) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'الرجاء إدخال سبب',
+                        text: 'المسؤول يجب أن يكتب سببًا لإجراء إعادة الجدولة.'
+                    });
+                    return false;
+                }
+                return true;
+            });
+        });
+    </script>
+}

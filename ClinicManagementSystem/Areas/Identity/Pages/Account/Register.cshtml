@@ -1,0 +1,261 @@
+﻿@page
+@model RegisterModel
+@{
+    bool isAdminInRole = User.IsInRole(SD.Role_Admin);
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <!-- Nav tabs -->
+            <ul class="nav nav-pills bg-light p-2 border border-1" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold active" id="pills-PersonInfo-tab" data-bs-toggle="pill" data-bs-target="#pills-PersonInfo" type="button" role="tab" aria-controls="pills-PersonInfo" aria-selected="true">المعلومات الشخصية</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link disabled fw-semibold" id="pills-LoginInfo-tab" data-bs-toggle="pill" data-bs-target="#pills-LoginInfo" type="button" role="tab" aria-controls="pills-LoginInfo" aria-selected="false">معلومات التسجيل</button>
+                </li>
+            </ul>
+
+            <!-- Tab content -->
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="border border-1 border-top-0 rounded rounded-top-0 p-3 bg-white">
+                <div class="tab-content d-flex align-items-start p-0" id="pills-tabContent">
+                    <!-- Personal Info Tab -->
+                    <div class="tab-pane fade show active" id="pills-PersonInfo" role="tabpanel" aria-labelledby="pills-PersonInfo-tab">
+                        <div class="col-12">
+                            <div class="row">
+                                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                                <!-- Personal Information Fields -->
+                                <div class="mb-3 col-12 col-md-4">
+                                    <label asp-for="Input.Person.Name" class="form-label">الاسم</label>
+                                    <input asp-for="Input.Person.Name" class="form-control required-input" required />
+                                    <span asp-validation-for="Input.Person.Name" class="text-danger"></span>
+                                </div>
+                                <div class="mb-3 col-12 col-md-4">
+                                    <label asp-for="Input.Person.NationalNo" class="form-label">الرقم الوطني</label>
+                                    <input asp-for="Input.Person.NationalNo"
+                                           class="form-control"
+                                           maxlength="10"
+                                           inputmode="numeric"
+                                           pattern="^[12]\d{9}$"
+                                           title="الرقم الوطني يجب أن يتكون من 10 أرقام ويبدأ بـ 1 أو 2"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                                    <span asp-validation-for="Input.Person.NationalNo" class="text-danger"></span>
+                                </div>
+                                <div class="mb-3 col-12 col-md-4">
+                                    <label asp-for="Input.Person.DateOfBirth" class="form-label">تاريخ الميلاد</label>
+                                    <input type="date" asp-for="Input.Person.DateOfBirth" class="form-control" required />
+                                    <span asp-validation-for="Input.Person.DateOfBirth" class="text-danger"></span>
+                                </div>
+                                <div class="mb-3 col-12 col-md-4">
+                                    <label asp-for="Input.Person.PhoneNumber" class="form-label">رقم الجوال</label>
+                                    <div class="input-group">
+                                        <input type="tel" asp-for="Input.Person.PhoneNumber" class="form-control required-input" style="text-align:left"
+                                               placeholder="5xxxxxxxx" pattern="[0-9]*"
+                                               title="أدخل أرقامًا فقط"
+                                               oninput="this.value = this.value.replace(/[^0-9]/g, '')" inputmode="numeric" maxlength="9" />
+                                        <span class="input-group-text">966+</span>
+                                    </div>
+                                    <span asp-validation-for="Input.Person.PhoneNumber" class="text-danger"></span>
+                                </div>
+                                <div class="mb-3 col-12 col-md-4">
+                                    <label asp-for="Input.Person.Address" class="form-label">العنوان</label>
+                                    <input asp-for="Input.Person.Address" class="form-control" />
+                                </div>
+
+                                @if (User.IsInRole(SD.Role_Admin))
+                                {
+                                    <div class="mb-3 col-12 col-md-4">
+                                        <label asp-for="Input.Role" class="form-label">الدور</label>
+                                        <select id="selectRole" asp-for="@Model.Input.Role" asp-items="@Model.Input.RoleList" class="form-select" required>
+                                            <option disabled selected>__أختر الدور__</option>
+                                        </select>
+                                        <span asp-validation-for="Input.Role" class="text-danger"></span>
+                                    </div>
+                                    
+                                    <div id="doctorFieldsContainer" class="mb-3 col-12 col-md-12" style="display:none">
+                                        <div class="row">
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label asp-for="Input.DoctorLicenseNumber" class="form-label">رقم الترخيص</label>
+                                                <input id="doctorLicenseNumber" asp-for="Input.DoctorLicenseNumber" class="form-control"
+                                                       maxlength="20"
+                                                       pattern="^[A-Z0-9\-]{5,20}$"
+                                                       title="رقم الترخيص يجب أن يحتوي على أحرف وأرقام فقط"
+                                                       required />
+                                                <span asp-validation-for="Input.DoctorLicenseNumber" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label asp-for="Input.DoctorSpecialty" class="form-label">التخصص الطبي</label>
+                                                <input id="doctorSpecialization" asp-for="Input.DoctorSpecialty" class="form-control" required />
+                                                <span asp-validation-for="Input.DoctorSpecialty" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label asp-for="Input.Experience" class="form-label">سنوات الخبرة</label>
+                                                <input id="doctorExperience" asp-for="Input.Experience" class="form-control" required />
+                                                <span asp-validation-for="Input.Experience" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label asp-for="Input.DoctorAbout" class="form-label">نبذة عن الطبيب</label>
+                                                <input id="doctorAbout" asp-for="Input.DoctorAbout" class="form-control required-input" required />
+                                                <span asp-validation-for="Input.DoctorAbout" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label class="form-label">القسم</label>
+                                                <select id="doctorDepartment" asp-for="Input.DoctorDepartmentId" asp-items="Model.Input.DepartmentList" class="form-select"></select>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+
+                                    <div id="nurseFieldsContainer" class="mb-3 col-12 col-md-12" style="display:none">
+                                        <div class="row">
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label asp-for="Input.NurseLicenseNumber" class="form-label">رقم الترخيص</label>
+                                                <input id="nurseLicenseNumber" asp-for="Input.NurseLicenseNumber" class="form-control"
+                                                       maxlength="20"
+                                                       pattern="^[A-Z0-9\-]{5,20}$"
+                                                       title="رقم الترخيص يجب أن يحتوي على أحرف وأرقام فقط" 
+                                                       required />
+                                                <span asp-validation-for="Input.NurseLicenseNumber" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label asp-for="Input.NurseSpecialty" class="form-label">التخصص الطبي</label>
+                                                <input id="nurseSpecialty" asp-for="Input.NurseSpecialty" class="form-control" />
+                                                <span asp-validation-for="Input.NurseSpecialty" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label asp-for="Input.NurseAbout" class="form-label">نبذة عن الممرض/ة</label>
+                                                <input id="nurseAbout" asp-for="Input.NurseAbout" class="form-control" />
+                                                <span asp-validation-for="Input.NurseAbout" class="text-danger"></span>
+                                            </div>
+                                            <div class="mb-3 col-12 col-md-4">
+                                                <label class="form-label">القسم</label>
+                                                <select id="nurseDepartment" asp-for="Input.NurseDepartmentId" asp-items="Model.Input.DepartmentList" class="form-select"></select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div id="patientFieldsContainer" class="mb-3 col-12 col-md-4" style="display:none">
+                                        <label asp-for="Input.MedicalHistory" class="form-label">التاريخ الطبي</label>
+                                        <input asp-for="Input.MedicalHistory" class="form-control" placeholder="يرجى كتابة أي أمراض مزمنة، عمليات جراحية سابقة ...الخ" />
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="mb-3 col-12 col-md-4">
+                                        <label asp-for="Input.MedicalHistory" class="form-label">التاريخ الطبي</label>
+                                        <input asp-for="Input.MedicalHistory" class="form-control" placeholder="يرجى كتابة أي أمراض مزمنة، عمليات جراحية سابقة ...الخ" />
+                                    </div>
+                                }
+
+                                <div class="mb-3 col-12 col-md-4">
+                                    <label asp-for="Input.Person.Gender" class="p-0 mb-1 d-block">الجنس</label>
+                                    <input asp-for="Input.Person.Gender" type="radio" value="m" id="male" checked />
+                                    <span class="me-2">ذكر</span>
+                                    <input asp-for="Input.Person.Gender" type="radio" value="f" id="female" />
+                                    <span>أنثى</span>
+                                    <span asp-validation-for="Input.Person.Gender" class="text-danger"></span>
+                                </div>
+
+
+                                <div class="col-4 col-md-12">
+                                    <button type="button" id="nextToLogin" class="btn btn-primary col-md-2 mt-3">
+                                        التالي <i class="fas fa-arrow-left ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Login Info Tab -->
+                    <div class="tab-pane fade w-100" id="pills-LoginInfo" role="tabpanel" aria-labelledby="pills-LoginInfo-tab">
+                        <div class="col-12 col-md-4 mt-3 bg-white p-3 text-center shadow  m-auto">
+                            <div class="form-header text-center">
+                                <img src="/images/logo/logo.webp" class="logo-img" />
+                                <h5 class="text-center py-4 m-0">أنشاء حساب جديد في <span class="fw-bold"><span class="text-primary">عياد</span>تي</span></h5>
+                            </div>
+                            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                            <div class="form-floating mb-3">
+                                <input asp-for="Input.UserName" class="form-control" autocomplete="username" aria-required="true" placeholder="أسم المستخدم" />
+                                <label asp-for="Input.UserName">أسم المستخدم</label>
+                                <span asp-validation-for="Input.UserName" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="كلمة السر" />
+                                <label asp-for="Input.Password">كلمة السر</label>
+                                <span asp-validation-for="Input.Password" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="تأكيد كلمة السر" />
+                                <label asp-for="Input.ConfirmPassword">تأكيد كلمة السر</label>
+                                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                            </div>
+
+                            <button id="registerSubmit" type="submit" class="w-100 btn btn-primary">تسجيل</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>  
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/localization/messages_ar.js"></script>
+    <script>
+        $(document).ready(function () {
+            const isAdminInRole = @isAdminInRole.ToString().ToLower();
+
+            if (isAdminInRole === true) {
+                const $selectRole = $("#selectRole");
+                const $doctorFieldsContainer = $("#doctorFieldsContainer");
+                const $patientFieldsContainer = $("#patientFieldsContainer");
+                const $doctorFields = $("#doctorLicenseNumber, #doctorSpecialization, #doctorExperience, #doctorAbout");
+                const $nurseFieldsContainer = $("#nurseFieldsContainer");
+                const $doctorDept = $("#doctorDepartment");
+                const $nurseDept = $("#nurseDepartment");
+
+                function updateRoleBasedFields() {
+                    const role = $selectRole.val();
+                    const isDoctor = role === "Doctor";
+                    const isPatient = role === "Patient";
+                    const isNurse = role === "Nurse";
+
+                    // Show/hide containers
+                    $doctorFieldsContainer.toggle(isDoctor);
+                    $patientFieldsContainer.toggle(isPatient);
+                    $nurseFieldsContainer.toggle(isNurse);
+
+                    // Toggle required-input class
+                    $doctorFields.toggleClass("required-input", isDoctor);
+                    $("#nurseLicenseNumber, #nurseDepartment").toggleClass("required-input", isNurse);
+                }
+
+                // Bind and initialize
+                $selectRole.on("change", updateRoleBasedFields);
+                updateRoleBasedFields();
+            }
+
+
+            $("#nextToLogin").on("click", function () {
+            const form = $("#registerForm");
+
+            if (form.valid()) {
+                $("#pills-PersonInfo-tab").removeClass("active").addClass("disabled");
+                $("#pills-LoginInfo-tab").removeClass("disabled").addClass("active");
+                $("#pills-PersonInfo").removeClass("show active");
+                $("#pills-LoginInfo").addClass("show active");
+            } else {
+                form.validate().focusInvalid();
+            }
+        });
+
+        });
+    </script>
+
+
+}

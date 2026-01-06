@@ -1,0 +1,333 @@
+﻿/* ===== GLOBAL STYLES ===== */
+:root {
+    --primary-color: #4e73df;
+    --primary-hover: #2e59d9;
+    --secondary-color: #1cc88a;
+    --info-color: #36b9cc;
+    --warning-color: #f6c23e;
+    --danger-color: #e74a3b;
+    --success-color: #1cc88a;
+    --text-color: #5a5c69;
+    --text-light: #858796;
+    __bg-light: #f8f9fa;
+    --background-color: #f8f9fc;
+    --white: #ffffff;
+    --border-color: #e3e6f0;
+    --shadow-sm: 0 .125rem .25rem rgba(58, 59, 69, .15);
+    --shadow-md: 0 .5rem 1rem rgba(58, 59, 69, .15);
+    --shadow-lg: 0 1rem 3rem rgba(58, 59, 69, .175);
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+    --border-radius-lg: 1rem;
+    --transition: all 0.3s ease;
+}
+body {
+    background: linear-gradient(135deg, #f0f7ff 0%, #f5f9ff 100%); /* Light background */
+}
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+.btn-light {
+    background: rgba(255, 255, 255, 0.2);
+    border:none;
+}
+.btn-light:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Stats Cards */
+.stats-card {
+    border: none;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stats-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-left: 1rem;
+}
+
+.stats-icon.bg-primary {
+    background-color: var(--primary-color);
+}
+
+.stats-icon.bg-success {
+    background-color: var(--success-color);
+}
+
+.stats-icon.bg-info {
+    background-color: var(--info-color);
+}
+
+.stats-icon.bg-warning {
+    background-color: var(--warning-color);
+}
+
+.stats-title {
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.stats-number {
+    color: var(--text-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* Appointment Styles */
+.appointment-item {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+    .appointment-item:hover {
+        background-color: rgba(78, 115, 223, 0.05);
+    }
+
+    .appointment-item:last-child {
+        border-bottom: none;
+    }
+
+.appointment-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 1.5rem;
+}
+
+.date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: var(--border-radius-md);
+    margin-bottom: 0.5rem;
+}
+
+    .date-box .month {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    .date-box .day {
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .date-box .year {
+        font-size: 0.8rem;
+    }
+
+.time {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.appointment-details {
+    flex: 1;
+}
+
+.appointment-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Prescription Styles */
+.prescription-item {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+    .prescription-item:hover {
+        background-color: rgba(28, 200, 138, 0.05);
+    }
+
+    .prescription-item:last-child {
+        border-bottom: none;
+    }
+
+.prescription-icon {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(28, 200, 138, 0.1);
+    color: var(--success-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-left: 1.5rem;
+}
+
+.prescription-details {
+    flex: 1;
+}
+
+.medicine-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.dosage {
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.prescription-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* Health Tips */
+.health-tip {
+    background-color: var(--white);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    height: 100%;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+    .health-tip:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-color);
+    }
+
+.health-tip-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(78, 115, 223, 0.1);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+}
+
+.health-tip h5 {
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.health-tip p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (max-width: 992px) {
+    .welcome-title {
+        font-size: 2rem;
+    }
+
+    .stats-number {
+        font-size: 1.75rem;
+    }
+
+    .appointment-date {
+        margin-left: 1rem;
+    }
+
+    .date-box {
+        width: 60px;
+        height: 60px;
+    }
+
+        .date-box .day {
+            font-size: 1.5rem;
+        }
+}
+
+@media (max-width: 768px) {
+    .welcome-banner {
+        padding: 1.5rem;
+    }
+
+    .welcome-title {
+        font-size: 1.75rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1rem;
+    }
+
+    .appointment-item, .prescription-item, .invoice-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .appointment-date, .prescription-icon, .invoice-icon {
+        margin-left: 0;
+        margin-bottom: 1rem;
+    }
+
+    .appointment-actions, .prescription-actions, .invoice-actions {
+        margin-top: 1rem;
+        align-self: flex-start;
+    }
+
+    .date-box {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-card .row {
+        flex-direction: column;
+    }
+
+    .stats-icon {
+        margin-bottom: 0.5rem;
+        margin-left: 0;
+    }
+
+    .stats-info {
+        text-align: center;
+    }
+}
+

@@ -1,0 +1,167 @@
+﻿@model Nurse
+@{
+    bool isAdmin = User.IsInRole(SD.Role_Admin);
+    string disabled = isAdmin ? "" : "input-disabled";
+}
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+    <h5 class="mb-0 text-primary">
+        <i class="fa-solid fa-user-doctor me-2"></i> تعديل بيانات الممرض
+    </h5>
+</div>
+
+<form method="post" enctype="multipart/form-data"
+      class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
+    <input asp-for="@Model.Id" type="hidden" />
+    <input asp-for="@Model.DepartmentId" type="hidden" />
+    <input asp-for="@Model.ImageUrl" type="hidden" />
+
+    <div class="row gy-4 flex-column-reverse flex-md-row">
+        <!-- Left side (form fields) -->
+        <div class="col-12 col-md-9">
+            <div class="row g-3">
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="Name" class="form-label fw-semibold">الاسم</label>
+                    <input asp-for="Name" class="form-control rounded-3" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                
+                <div class="col-12 col-md-4">
+                    <label asp-for="NationalNo" class="form-label fw-semibold">الرقم الوطني</label>
+                    <input asp-for="NationalNo" class="form-control rounded-3 @disabled"
+                           maxlength="10"
+                           inputmode="numeric"
+                           pattern="^[12]\d{9}$"
+                           title="الرقم الوطني يجب أن يتكون من 10 أرقام ويبدأ بـ 1 أو 2"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                    <span asp-validation-for="NationalNo" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="LicenseNumber" class="form-label fw-semibold">رقم الترخيص</label>
+                    <input asp-for="LicenseNumber" class="form-control rounded-3 @disabled"
+                           maxlength="20"
+                           pattern="^[A-Z0-9\-]{5,20}$"
+                           title="رقم الترخيص يجب أن يحتوي على أحرف وأرقام فقط" />
+                    <span asp-validation-for="LicenseNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="Specialty" class="form-label fw-semibold">التخصص الطبي</label>
+                    <input asp-for="Specialty" class="form-control rounded-3 @disabled" />
+                    <span asp-validation-for="Specialty" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="DateOfBirth" class="form-label fw-semibold">تاريخ الميلاد</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control rounded-3" />
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="PhoneNumber" class="form-label fw-semibold">رقم الجوال</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">+966</span>
+                        <input type="tel" asp-for="PhoneNumber" class="form-control border-start-0 rounded-end-3"
+                               placeholder="5xxxxxxxx" pattern="[0-9]*"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                               inputmode="numeric" maxlength="9" />
+                    </div>
+                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="ImageUrl" class="form-label fw-semibold">الصورة الشخصية</label>
+                    <input type="file" name="file" id="imageName" class="form-control rounded-3"
+                           onchange="validateImage(this);showImagePreview(event)" />
+                </div>
+
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="Address" class="form-label fw-semibold">العنوان</label>
+                    <input asp-for="Address" class="form-control rounded-3" />
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="Email" class="form-label fw-semibold">البريد الالكتروني</label>
+                    <input asp-for="Email" class="form-control rounded-3" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label asp-for="About" class="form-label fw-semibold">نبذة عن الممرض/ة</label>
+                    <input asp-for="About" class="form-control rounded-3 @disabled" />
+                    <span asp-validation-for="About" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold d-block mb-2">الجنس</label>
+                    <div class="d-flex align-items-center gap-3">
+                        <div>
+                            <input asp-for="Gender" class="form-check-input me-1" type="radio" value="m" id="male"
+                                   checked onclick="setImage(@Model.ImageUrl)" />
+                            <label for="male" class="form-check-label">ذكر</label>
+                        </div>
+                        <div>
+                            <input asp-for="Gender" class="form-check-input me-1" type="radio" value="f" id="female"
+                                   onclick="setImage(@Model.ImageUrl)" />
+                            <label for="female" class="form-check-label">أنثى</label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Gender" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary px-4 py-2 rounded-3 shadow-sm">
+                        <i class="fas fa-save me-2"></i> حفظ التغييرات
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side (Image preview) -->
+        <div class="col-12 col-md-3 d-flex flex-column align-items-center d-sm-block">
+            <h6 class="text-center text-primary fw-semibold mb-3">الصورة الشخصية</h6>
+            <div class="person-img-container border rounded-4 p-2 text-center bg-light">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="/images/nurses/@Model.ImageUrl" id="imagePreview"
+                         class="person-img rounded-4 mb-2 shadow-sm" alt="Doctor Image" />
+
+                    @if (isAdmin)
+                    {
+                        <a asp-area="Admin" asp-action="DeleteImage" asp-controller="Nurse" asp-route-nurseId="@Model.Id"
+                           class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center mt-2">
+                            <i class="fa-solid fa-trash me-2"></i> حذف الصورة
+                        </a>
+                    }
+                    else if (User.IsInRole(SD.Role_Nurse))
+                    {
+                        <a asp-area="NurseArea" asp-action="DeleteImage" asp-controller="Nurse"
+                           class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center mt-2">
+                            <i class="fa-solid fa-trash me-2"></i> حذف الصورة
+                        </a>
+                    }
+                }
+                else
+                {
+                    <img src="@(Model.Gender == 'm'
+                                                                          ? "/images/person-placeholder/Male.webp"
+                                                                          : "/images/person-placeholder/FeMale.webp")"
+                     id="imagePreview" class="person-img rounded-4 mb-2 shadow-sm" alt="Doctor Placeholder" />
+
+                    <a id="removePreviewImg" style="display:none"
+                       class="btn btn-outline-danger w-100 align-items-center justify-content-center mt-2"
+                       onclick="removeImage()">
+                        <i class="fa-solid fa-trash me-2"></i> حذف الصورة
+                    </a>
+                                }
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/PreviewImage.js"></script>
+}

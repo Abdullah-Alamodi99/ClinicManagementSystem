@@ -1,0 +1,146 @@
+﻿@model Prescription
+@using System.Globalization
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="utf-8" />
+    <title>وصفة طبية</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #000;
+            background: #fff;
+            margin: 30px;
+            direction: rtl;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 3px;
+        }
+
+        .prescription-container {
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        th {
+            background: #fff;
+            font-weight: bold;
+        }
+
+        .instructions {
+            border: 1px solid #000;
+            padding: 10px;
+            min-height: 50px;
+            font-size: 14px;
+        }
+
+        .signature-box {
+            margin-top: 40px;
+            border-top: 1px solid #000;
+            padding-top: 10px;
+            font-size: 14px;
+        }
+
+        .footer {
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+            .footer span {
+                font-weight: bold;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="prescription-container">
+        <!-- Header -->
+        <h1>وصفة طبية</h1>
+        <div style="text-align: center; margin-bottom: 20px;">
+            رقم الوصفة: #@Model.Id
+        </div>
+
+        <!-- Medication Information -->
+        <h2>معلومات الدواء</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>اسم الدواء</th>
+                    <th>الجرعة</th>
+                    <th>تكرار الجرعة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.MedicationName</td>
+                    <td>@Model.Dosage</td>
+                    <td>@Model.Frequency</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Treatment Period -->
+        <h2>فترة العلاج</h2>
+        <table>
+            <tr>
+                <th>تاريخ البدء</th>
+                <td>@Model.StartDate.ToString("dd MMMM yyyy", new CultureInfo("ar"))</td>
+            </tr>
+            <tr>
+                <th>تاريخ الانتهاء</th>
+                <td>@Model.EndDate.ToString("dd MMMM yyyy", new CultureInfo("ar"))</td>
+            </tr>
+        </table>
+
+        <!-- Special Instructions -->
+        <h2>تعليمات خاصة</h2>
+        <div class="instructions">
+            @(string.IsNullOrEmpty(Model.SpecialInstructions)
+                ? "لا توجد تعليمات أو ملاحظات مهمة"
+                : @Model.SpecialInstructions)
+        </div>
+
+        <!-- Signature -->
+        <div class="signature-box">
+            التوقيع: ..............................................
+            <br />
+            د. @Model.MedicalRecord.Appointment.Doctor.Name
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div><span>رقم السجل الطبي:</span> @Model.Id</div>
+            <div><span>تاريخ الإصدار:</span> @Model.StartDate.ToString("dd MMMM yyyy", new CultureInfo("ar"))</div>
+            <div><span>الطبيب المعالج:</span> د. @Model.MedicalRecord.Appointment.Doctor.Name</div>
+        </div>
+    </div>
+
+</body>
+</html>

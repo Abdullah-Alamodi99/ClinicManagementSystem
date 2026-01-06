@@ -1,0 +1,113 @@
+﻿@model RescheduleAppointmentVM
+@{
+    string actionName = Model.Appointment.Id == 0 ? "تأكيد الحجز" : "تأكيد تعديل الموعد";
+    string currentUserRole = User.IsInRole(SD.Role_Admin) ? SD.Role_Admin :
+                             User.IsInRole(SD.Role_Doctor) ? SD.Role_Doctor : SD.Role_Patient;
+
+    bool isRescheduling = Model.Appointment.Id != 0;
+}
+<div class="row mx-0">
+    <!-- Nav tabs -->
+    <div class="bg-white p-2 mb-4 tab-header">
+        <ul class="nav nav-pills bg-light p-2" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-semibold active" id="pills-selectDoctorTab" data-bs-toggle="pill" data-bs-target="#pills-selectDoctor" type="button" role="tab" aria-controls="pills-PersonInfo" aria-selected="true">أختيار الدكتور</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-semibold disabled" id="pills-appointmentTab" data-bs-toggle="pill" data-bs-target="#pills-appointment" type="button" role="tab" aria-controls="pills-LoginInfo" aria-selected="false">موعد الحجز</button>
+            </li>
+        </ul>
+        <div class="select-doctor my-3">
+            <label class="form-label">أختر التخصص</label>
+            <select id="specializationDropdown" asp-items="@Model.Specializations" class="form-select">
+                <option value="All" selected>الكل</option>
+            </select>
+        </div>
+    </div>
+
+
+    <!-- Tab content -->
+    <div class="tab-content bg-transparent p-0" id="pills-tabContent">
+        <!-- Select Doctor Tab -->
+        <div class="tab-pane fade show active" id="pills-selectDoctor" role="tabpanel" aria-labelledby="pills-selectDoctor-tab">
+
+            <div id="searchedDoctorsContainer" class="row">
+                <partial name="_DoctorListPartial" model="@Model" />
+            </div>
+            <div class="text-center mt-3">
+                <button id="load-more-btn" class="btn btn-primary" data-skip="6" data-spec="">تحميل المزيد</button>
+            </div>
+        </div>
+        <!-- Book Appointment Info Tab -->
+        <div class="tab-pane mt-3 fade card shadow p-3" id="pills-appointment" role="tabpanel" aria-labelledby="pills-appointment-tab">
+            <div class="container-fluid">
+                <div class="row gap-2">
+                    <div id="selectedDoctorCard" class="card doctor-card border-1 shadow rounded col-12 col-md-4 p-0">
+                        <div class="card-header py-3 px-4 bg-white">
+                            <div class="row align-items-center">
+                                <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start mb-3">
+                                    <div class="doctor-avatar d-flex justify-content-center align-items-center">
+                                        <img id="selectedDoctorImage" src="" class="doctor-img" alt="صورة الطبيب" />
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-8 text-center text-md-start">
+                                    <h5 id="selectedDoctorName" class="doctor-name fw-semibold"></h5>
+                                    <span id="selectedDoctorSpecialization" class="specialty my-3 text-primary fw-semibold"><i class="fas fa-stethoscope"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="doctor-details">
+                                <div class="detail-item mb-2">
+                                    <i class="fas fa-briefcase text-primary me-2"></i>
+                                    <span id="selectedDoctorExperience" class="experience"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                    <span id="selectedDoctorAddress" class="address"></span>
+                                </div>
+                            </div>
+                            <div id="selectedDoctorAbout" class="doctor-about py-2">
+                            </div>
+                        </div>
+                    </div>
+                    <form id="bookAppointmentForm" method="post" class="col-12 col-md-4">
+                        <input asp-for="Appointment.Id" hidden />
+                        <input asp-for="Appointment.DoctorId" id="selectedDoctorId" type="hidden" />
+                        <input asp-for="Appointment.PatientId" hidden />
+                        <input asp-for="Appointment.Status" hidden />
+
+                        <div class="mb-3">
+                            <label class="mb-2">تاريخ الموعد:</label>
+                            <input type="text" id="appointmentDate" class="form-control" readonly />
+                        </div>
+
+                        <div id="timeSlotsContainer" class="d-none">
+                            <label>الوقت المتاح:</label>
+                            <div id="timeSlots" class="d-flex flex-wrap"></div>
+                        </div>
+
+                        <input asp-for="@Model.Appointment.DateTime" type="datetime" id="appointmentDateTime" hidden />
+
+                        @if (isRescheduling)
+                        {
+                            <div class="mb-3">
+                                <label class="mb-2">سبب/ملاحظة (اختياري):</label>
+                                <textarea asp-for="Reason" class="form-control" rows="3" placeholder="أدخل سبب التعديل أو ملاحظة" @@(disabled)></textarea>
+                                <span asp-validation-for="Reason" class="text-danger"></span>
+                            </div>
+                        }
+
+                        <input id="user-role" data-role="@currentUserRole" hidden />
+
+                        <input asp-for="@Model.Appointment.DateTime" type="datetime" id="appointmentDateTime" hidden />
+                        <div class="w-100 text-center">
+                            <button id="bookAppointment" type="submit" class="btn btn-primary mt-3 d-none"><i class="fas fa-calendar-check"></i> @actionName</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

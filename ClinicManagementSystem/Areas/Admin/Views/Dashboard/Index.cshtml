@@ -1,0 +1,94 @@
+﻿@model DashboardStatsVM
+@{
+    ViewData["ActivePage"] = AdminNavPages.Dashboard;
+}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h5 class="mb-0 text-gray-800">لوحة التحكم</h5>
+</div>
+
+<div class="stats row">
+    <!-- Doctors Card -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs fw-bold text-primary text-uppercase mb-1">
+                            الدكاترة
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.DoctorsCount</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fa-solid fa-user-doctor fa-2xl text-muted "></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patients Card -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs fw-bold text-success text-uppercase mb-1">
+                            المرضى
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.PatientsCount</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fa-solid fa-hospital-user fa-2xl text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointments Card -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs fw-bold text-info text-uppercase mb-1">
+                            المواعيد
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.AppointmentsCount</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fa-solid fa-calendar-check fa-2xl text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical Records Card -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs fw-bold text-warning text-uppercase mb-1">
+                            السجلات الطبية
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.MedicalRecordsCount</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-file-medical-alt fa-2xl text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border border-1 rounded p-3">
+    <h5 class="text-muted">نظرة عامة على المواعيد</h5>
+    <canvas id="appointmentsChart" width="400" height="200"></canvas>
+</div>
+
+@section Scripts{
+    <script src="/js/appointmentsChart.js"></script>
+}

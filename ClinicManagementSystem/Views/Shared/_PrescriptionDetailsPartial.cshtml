@@ -1,0 +1,192 @@
+﻿@model PrescriptionCardDto
+@{
+    string badgeTitle = string.Empty;
+    string badgeClass = string.Empty;
+
+    if(Model.IsDeleted)
+    {
+        badgeTitle = "محذوفة";
+        badgeClass = "bg-danger";
+    }
+    else
+    {
+        switch (Model.Status)
+        {
+            case Prescription.enPrescriptionStatus.Active:
+
+                badgeTitle = "نشطة";
+                badgeClass = "bg-success";
+                break;
+            case Prescription.enPrescriptionStatus.Cancelled:
+                badgeTitle = "ملغاة";
+                badgeClass = "bg-danger";
+                break;
+            default:
+                badgeTitle = "غير محددة";
+                badgeClass = "bg-warning";
+                break;
+        }
+    }    
+}
+<div class="container">
+    <div class="prescription prescription-container">
+        <!-- Header -->
+        <div class="prescription-header">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="prescription-title">
+                            <i class="fas fa-file-prescription me-1"></i>
+                            وصفة طبية
+                        </h1>
+                        <div class="prescription-id">
+                            رقم الوصفة: @Model.Id#
+                            <span class="badge @badgeClass ms-1">@badgeTitle</span>
+                        </div>
+                        
+                    </div>
+                    @if(!Model.IsDeleted && Model.Status != Prescription.enPrescriptionStatus.Cancelled)
+                    {
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <div class="d-flex justify-content-md-end gap-3">
+                                <a class="action-btn" asp-action="ExportPdf" asp-controller="Prescription" asp-route-Id="@Model.Id" target="_blank">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    تصدير
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="prescription-body">
+            <div class="container-fluid">
+                <!-- Medication Information -->
+                <h2 class="section-title">
+                    <i class="fas fa-pills"></i>
+                    معلومات الدواء
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="detail-card">
+                            <div class="detail-title">
+                                <i class="fas fa-capsules"></i>
+                                اسم الدواء
+                            </div>
+                            <div class="detail-value">
+                                @(string.IsNullOrWhiteSpace(Model.MedicationName) ? "غير محدد" : Model.MedicationName)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-card">
+                            <div class="detail-title">
+                                <i class="fas fa-syringe"></i>
+                                الجرعة
+                            </div>
+                            <div class="detail-value">
+                                @(string.IsNullOrWhiteSpace(Model.Dosage) ? "غير محددة" : Model.Dosage)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-card">
+                            <div class="detail-title">
+                                <i class="fas fa-clock"></i>
+                                تكرار الجرعة
+                            </div>
+                            <div class="detail-value">
+                                @(string.IsNullOrWhiteSpace(Model.Frequency) ? "غير محدد" : Model.Frequency)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Period -->
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    فترة العلاج
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="date-card">
+                            <div class="detail-title">
+                                <i class="fas fa-calendar-check"></i>
+                                تاريخ البدء
+                            </div>
+                            <div class="detail-value">
+                                @Model.PrescripedStartDate.ToString("dd MMMM yyyy", new CultureInfo("ar"))
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="date-card warning">
+                            <div class="detail-title">
+                                <i class="fas fa-calendar-times"></i>
+                                تاريخ الانتهاء
+                            </div>
+                            <div class="detail-value">
+                                @Model.PrescripedEndDate.ToString("dd MMMM yyyy", new CultureInfo("ar"))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Instructions -->
+                <h2 class="section-title">
+                    <i class="fas fa-sticky-note"></i>
+                    تعليمات خاصة
+                </h2>
+
+                <div class="instructions-card">
+                    <div class="instructions-title">
+                        <i class="fas fa-exclamation-circle"></i>
+                        ملاحظات مهمة
+                    </div>
+                    <div class="instructions-content">
+                        @(string.IsNullOrWhiteSpace(Model.SpecialInstructions)
+                                                ? "لا توجد تعليمات أو ملاحظات مهمة"
+                                                : Model.SpecialInstructions)
+                    </div>
+                </div>
+
+                <!-- Signature -->
+                <div class="signature-box py-3">
+                    <div>الطبيب المعالج</div>
+                    <div class="signature fw-semibold">
+                        د. @(string.IsNullOrWhiteSpace(Model.DoctorName) ? "غير محدد" : Model.DoctorName)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="prescription-footer">
+            <div class="footer-section">
+                <span class="footer-title">رقم السجل الطبي:</span>
+                <span class="footer-value">@Model.MedicalRecordId</span>
+            </div>
+            <div class="footer-section">
+                <span class="footer-title">تاريخ الإصدار:</span>
+                <span class="footer-value">@Model.PrescripedStartDate.ToString("dd MMMM yyyy", new CultureInfo("ar"))</span>
+            </div>
+            <div class="footer-section">
+                <span class="footer-title">الطبيب المعالج:</span>
+                <span class="footer-value">
+                    د. @(string.IsNullOrWhiteSpace(Model.DoctorName) ? "غير محدد" : Model.DoctorName)
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="/css/shared-prescription.css" />
+}

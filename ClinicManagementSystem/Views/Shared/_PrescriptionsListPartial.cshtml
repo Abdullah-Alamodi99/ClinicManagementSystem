@@ -1,0 +1,56 @@
+﻿@using ClinicManagement.Utility.StaticData
+@model DataTableVM
+
+@{
+    // Role configuration dictionary
+    var roleConfigs = new Dictionary<string, object>
+    {
+        {SD.Role_Admin, new{ actions = new[]{"view", "view doctor", "view patient","view medical record","export", "soft delete","cancel" } } },
+        {SD.Role_Doctor, new{ actions = new[]{"view", "view patient", "edit","view medical record","export","soft delete","cancel" } } },
+        {SD.Role_Patient, new{ actions = new[]{"view","view medical record","export" } } },
+    };
+
+    if (User.IsInRole(SD.Role_Admin))
+    {
+        ViewData["ActivePage"] = AdminNavPages.Prescriptions;
+    }
+
+    else if (User.IsInRole(SD.Role_Doctor))
+    {
+        ViewData["ActivePage"] = DoctorNavPages.Prescriptions;
+    }
+}   
+
+<div id="user-info"
+     data-role="@Model.Role"
+     data-area="@Model.Area"
+     data-url="@Model.ApiUrl"
+     data-role-config='@Html.Raw(JsonSerializer.Serialize(roleConfigs))'
+     hidden>
+</div>
+
+<div class="bg-white rounded p-3 shadow">
+    <h3 class="h5 text-center mb-4 text-gray-700">الوصفات الطبية</h3>
+    <table id="tblData" class="table table-striped table-borderless nowrap pt-1">
+        <thead class="table-primary text-center">
+            <tr>
+                <th></th>
+                <th></th>
+                <th></th>
+                <th>أسم العلاج</th>
+                <th>نوع الجرعة</th>
+                <th>مدة تكرار الجرعة</th>
+                <th>تاريخ بداية العلاج</th>
+                <th>تاريخ نهاية العلاج</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+@section Scripts {
+    <script src="/js/shared/date-utils.js"></script>
+    <script src="/js/prescription.js"></script>
+}
